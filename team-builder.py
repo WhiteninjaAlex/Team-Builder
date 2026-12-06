@@ -91,6 +91,15 @@ if builder_choice == "hero":
 
     if not reported_pairs:
         print("No synergies found among the selected heroes.")
-    print("Ban Suggestions:")
 
+if builder_choice == "team":
+    print("You have chosen to build a team-based comp.")
+    player_roster = {}
+    for i in range(6):
+        print(f"please enter each hero for player {i + 1}:")
+        temp_hero = input()
+        while temp_hero not in heroes_by_name:
+            print("Hero not found. Please try again.")
+            temp_hero = input()
+        player_roster[i] = temp_hero
 
