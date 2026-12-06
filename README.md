@@ -1,7 +1,6 @@
 # Done:
-- None
-# To DO:
 - make a selector: create a comp based on players or based on heroes?
+# To DO:
 - assign a role (main tank, off tank, etc...) for each in- game character
 - assign playstyles for each hero (dive, poke, brawl)
 - assign counters for each hero, assign what that hero counters specifically

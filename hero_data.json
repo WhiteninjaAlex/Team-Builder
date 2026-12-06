@@ -1,0 +1,9 @@
+[
+    {
+        "name": "Hero1",
+        "role": "Vanguard",
+        "playstyles": ["Dive", "Poke"],
+        "counters": ["Hero2", "Hero3"],
+        "synergies": ["Hero4", "Hero5"]
+    }
+]
