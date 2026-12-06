@@ -19,3 +19,54 @@ class Hero_builder:
 with open("hero_data.json", "r") as f:
     hero_data = json.load(f)
     heroes_by_name = {entry["name"]: Hero_builder(**entry) for entry in hero_data}
+
+builder_choice = selector()
+if builder_choice == "hero":
+    print("You have chosen to build a hero-based comp.")
+
+    heroes_number = int(input("How many heroes would you like to include in your comp?\n"))
+    while heroes_number <1 or heroes_number > 6:
+        print("Please enter a number between 1 and 6.")
+        heroes_number = int(input())
+
+    selected_heroes = []
+
+    for i in range(heroes_number):
+        print(f"Please enter the name of hero {i + 1}:")
+        hero_name = input()
+        while hero_name not in heroes_by_name:
+            print("Hero not found. Please try again.")
+            hero_name = input()
+        print(f"You have selected {hero_name}.")
+        selected_heroes.append(heroes_by_name[hero_name])
+
+    role_counts = {"Vanguard": 0, "Strategist": 0, "Duelist": 0}
+
+    for hero in selected_heroes:
+        role_counts[hero.role] += 1
+    print("You currently have:")
+    for role, count in role_counts.items():
+        print(f"{count} {role}(s)")
+
+    for role in role_counts:
+        if role_counts[role] < 1:
+            print(f"You have no {role}s in your comp. Consider adding one for better balance.")
+
+    hero_playstyles = {"Brawl": 0, "Poke": 0, "Dive": 0}
+    for hero in selected_heroes:
+        for playstyle in hero.playstyles:
+            hero_playstyles[playstyle] += 1
+    print(f"Your team is based around {max(hero_playstyles, key=hero_playstyles.get)}")
+
+    hero_counters = {}
+    for hero in selected_heroes:
+        for counter in hero.counters:
+            if counter in hero_counters:
+                hero_counters[counter] += 1
+            else:
+                hero_counters[counter] = 1
+    print("Your team is countered by:")
+    for counter, count in hero_counters.items():
+        print(f"{counter}: {count} times")
+
+    hero_synergies = {}
