@@ -1,18 +1,18 @@
 # Done:
-- make a selector: create a comp based on players or based on heroes?
-# To DO:
-- assign a role (main tank, off tank, etc...) for each in- game character
-- assign playstyles for each hero (dive, poke, brawl)
-- assign counters for each hero, assign what that hero counters specifically
-- (assign synergies?)
-- from a roster of 6 heroes, give ban suggestions using most common counters
-- also tell what heroes have the least amount of synergy
-- assign counter weight
-- assign synergy weight
+- Add a selector for building a comp based on heroes or players
+- Load hero data from JSON and let the user select heroes for a comp
+- Track each hero's role, playstyles, counters, and synergies
+- Show role counts, the most common playstyle, and counter frequencies
+- Identify synergies between heroes in the selected comp
 
-
-- input players and their rosters
-- assign weights here too
-- create 3 teams with the most amount of synergy: poke, dive, brawl
-
-- implement strategy suggestions based on synergies and counters
+# To Do:
+- Validate input, including team size, unknown roles/playstyles, and non-numeric input
+- Implement team-based comp building using players and their rosters
+- Suggest bans based on the most common counters
+- Identify heroes with the least synergy
+- Assign and apply counter weights
+- Assign and apply synergy weights
+- Add player preferences and weights
+- Create three teams with the most synergy: poke, dive, and brawl
+- Implement strategy suggestions based on synergies and counters
+- Add how-to-use instructions

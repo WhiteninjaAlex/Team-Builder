@@ -21,6 +21,10 @@ with open("hero_data.json", "r") as f:
     heroes_by_name = {entry["name"]: Hero_builder(**entry) for entry in hero_data}
 
 builder_choice = selector()
+""" Now that we have the builder choice, we can proceed with the appropriate logic based on the user's selection.
+    hero builder will allow the user to select individual heroes and analyze their roles, playstyles, counters, and synergies.
+    team builder will allow the user to create a team composition depending on what hero each player has selected and analyze the overall team composition for balance, counters, and synergies.
+ """
 if builder_choice == "hero":
     print("You have chosen to build a hero-based comp.")
 
@@ -87,3 +91,8 @@ if builder_choice == "hero":
 
     if not reported_pairs:
         print("No synergies found among the selected heroes.")
+
+
+if builder_choice == "team":
+    print("You have chosen to build a team-based comp.")
+    # Implement team-based comp logic here
