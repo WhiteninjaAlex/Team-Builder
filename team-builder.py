@@ -30,15 +30,20 @@ if builder_choice == "hero":
         heroes_number = int(input())
 
     selected_heroes = []
-
+    selected_hero_names = set()
     for i in range(heroes_number):
         print(f"Please enter the name of hero {i + 1}:")
         hero_name = input()
-        while hero_name not in heroes_by_name:
-            print("Hero not found. Please try again.")
+        while hero_name not in heroes_by_name or hero_name in selected_hero_names:
+            if hero_name not in heroes_by_name:
+                print("Hero not found. Please try again.")
+            else:
+                print("Hero already selected. Please choose a different hero.")
             hero_name = input()
         print(f"You have selected {hero_name}.")
         selected_heroes.append(heroes_by_name[hero_name])
+        selected_hero_names.add(hero_name)
+
 
     role_counts = {"Vanguard": 0, "Strategist": 0, "Duelist": 0}
 
@@ -69,4 +74,16 @@ if builder_choice == "hero":
     for counter, count in hero_counters.items():
         print(f"{counter}: {count} times")
 
-    hero_synergies = {}
+    team_names = {hero.name for hero in selected_heroes}
+    reported_pairs = set()
+
+    for hero in selected_heroes:
+        for partner_name in hero.synergies:
+            if partner_name in team_names and partner_name != hero.name:
+                pair = tuple(sorted((hero.name, partner_name)))
+                if pair not in reported_pairs:
+                    print(f"{hero.name} has synergy with {partner_name}")
+                    reported_pairs.add(pair)
+
+    if not reported_pairs:
+        print("No synergies found among the selected heroes.")
