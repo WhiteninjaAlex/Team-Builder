@@ -91,8 +91,6 @@ if builder_choice == "hero":
 
     if not reported_pairs:
         print("No synergies found among the selected heroes.")
+    print("Ban Suggestions:")
 
 
-if builder_choice == "team":
-    print("You have chosen to build a team-based comp.")
-    # Implement team-based comp logic here

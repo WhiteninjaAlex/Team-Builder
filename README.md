@@ -8,8 +8,6 @@
 # To Do:
 - Validate input, including team size, unknown roles/playstyles, and non-numeric input
 - Implement team-based comp building using players and their rosters
-- Suggest bans based on the most common counters
-- Identify heroes with the least synergy
 - Assign and apply counter weights
 - Assign and apply synergy weights
 - Add player preferences and weights
