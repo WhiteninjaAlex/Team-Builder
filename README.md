@@ -13,3 +13,8 @@
 - Implement strategy suggestions based on synergies and counters
 - Add how-to-use instructions
 - Try to improve user experience
+
+Hero counter data is based on data provided by CounterWatch
+Hero affinity is based on Team-ups and data provided by Counterwatch
+
+All data is up to date with season 11

@@ -1,9 +1,57 @@
 [
     {
-        "name": "Hero1",
+        "name": "Angela",
         "role": "Vanguard",
-        "playstyles": ["Dive", "Poke"],
-        "counters": ["Hero2", "Hero3"],
-        "synergies": ["Hero4", "Hero5"]
+        "playstyles": ["Brawl", "Dive"],
+        "counters": ["Devil Dinosaur", "The Thing", "Thor", "Rogue", "Peni Parker","Wolverine", "Elsa Bloodstone", "Gorr The God Butcher", "White Fox"],
+        "synergies": ["Thor", "Loki", "Star Lord"]
+    }
+
+    {
+        "name": "Adam Warlock",
+        "role": "Strategist",
+        "playstyles": ["Poke"],
+        "counters": ["Docter Strannge", "Venom", "Black Panther", "Daredevil", "Spider-Man", "Black Cat", "Dpspool", "Blade", "Gorr The God Butcher"],
+        "synergies": ["Ultron", "Mantis", "Luna Snow", "Storm"]
+    }
+
+    {
+        "name": "Black Cat",
+        "role": "Duelist",
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["The Thing", "Devil Dinosaur", "Peni Parker", "Rogue", "Angela", "Venom", "Thor", "Magneto", "Emma Frost", "Bruce Banner", "Docter Strange", "Groot", "Gorr The God Butcher", "Mister Fantastic", "Daredevil"],
+        "synergies": ["White Fox", "Black Panther", "Spider-Man"]
+    }
+
+    {
+        "name": "Black Panther",
+        "role": "Duelist",
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Thing", "Peni Parker", "Angela", "Thor", "Rogue", "Venom", "Devil Dinosaur", "Groot", "Captain America", "Bruce Banner", "Magneto", "Tankpool", "The Hood", "Docter Strange", "Mister Fantastic", "Human Torch", "Daredevil"],
+        "synergies": ["Black Cat", "Storm", "Peni Parker", "Magik"]
+    }
+
+    {
+        "name": "Black Widow",
+        "role": "Duelist",
+        "playstyles": ["Poke", "Dive"],
+        "counters": ["Captain America", "Angela", "Magneto", "Docter Strange", "Black Panther", "Daredevil", "Black Cat", "Magik", "Iron Fist", "Invisible Woman", "Cloak and Dagger", "Nightcrawler", "White Fox", "Jeff The Land Shark", "Blade"],
+        "synergies": ["Hawkeye", "Pheonix", "Daredevil"]
+    }
+
+    {
+        "name": "Blade",
+        "role": "Duelist",
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Peni Parker", "Human Torch", "Storm", "Iron Man", "Scarlet Witch", "Ultron"],
+        "synergies": ["Captain America", "Venom", "Moon Knight", "Jubilee"]
+    }
+
+    {
+        "name": "Bruce Banner",
+        "role": "Vanguard",
+        "playstyles": ["Dive", "Brawl"],
+        "counters": [],
+        "synergies": []
     }
 ]
