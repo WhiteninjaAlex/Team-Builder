@@ -51,7 +51,72 @@
         "name": "Bruce Banner",
         "role": "Vanguard",
         "playstyles": ["Dive", "Brawl"],
-        "counters": [],
-        "synergies": []
+        "counters": ["Devil Dinosaur", "Peni Parker", "The Hood", "Tankpool", "Groot", "Rogue", "Star Lord", "Elsa Bloodstone"],
+        "synergies": ["Captain America", "Wolverine", "Docter Strange", "Iron Man", "Namor"]
+    }
+
+    {
+        "name": "Captain America",
+        "role": "Vanguard",
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Devil Dinosaur", "Peni Parker", "The Thing", "Rogue", "Iron Man", "Wolverine", "Storm", "Ultron"],
+        "synergies": ["Hulk", "Thor", "Blade", "Winter Soldier"]
+    }
+
+    {
+        "name": "Cloak and Dagger",
+        "role": "Strategist",
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Bruce Banner", "Captain America", "Angela", "Doctor Strange", "Venom", "Black Panther", "Magik", "Blade", "Daredevil", "Black Cat", "Wolverine", "Gorr The God Butcher", "Spider-Man", "Nightcrawler"],
+        "synergies": ["Hawkeye", "The Hood", "Luna Snow", "Moon knight", "Psylocke"]
+    }
+
+    {
+        "name": "Cyclops",
+        "role": "Duelist",
+        "playstyles": ["Poke"],
+        "counters": ["Black Widow", "Black Panther", "Storm", "Magneto", "Rocket Raccoon", "Cloak and Dagger", "Nightcrawler", "Mantis", "Jubilee"],
+        "synergies": ["Wolverine", "Pheonix", "Gambit"]
+    }
+
+    {
+        "name": "Daredevil",
+        "role": "Duelist",
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Peni Parker", "Devil Dinosaur", "Rogue", "The Thing", "Venom", "Groot", "Thor", "Captain America", "Bruce Banner", "Tankpool", "Angela", "Mister Fantastic", "Gorr The God Bucher"],
+        "synergies": ["Punisher", "Iron Fist", "Black Widow"]
+    }
+
+    {
+        "name": "Tankpool",
+        "role": "Vanguard",
+        "playstyles": ["Brawl, Dive"],
+        "counters": ["Mantis", "White Fox", "Jubilee", "Cloak and Dagger"],
+        "synergies": ["Jeff The Land Shark", "Gambit", "Hela", "Elsa Bloodstone"]
+    }
+
+    {
+        "name": "Dpspool",
+        "role": "Duelist",
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["The Thing", "Venom", "Rogue"],
+        "synergies": ["Jeff The Land Shark", "Gambit", "Hela", "Elsa Bloodstone"]
+    }
+
+    {
+        "name": "Stratpool",
+        "role": "Strategist",
+        "playstyles": ["Brawl", "Poke"],
+        "counters": ["Blade", "Moon Knight", "Magik"],
+        "synergies": ["Jeff The Land Shark", "Gambit", "Hela", "Elsa Bloodstone"]
+    }
+
+    {
+        "name": "Devil Dinosaur",
+        "role": "Vanguard",
+        "playstyles": ["Brawl"],
+        "counters": ["Squirrel Girl", "The Punisher", "Pheonix", "Moon Knight", "Wolverine", "Cyclops", "Hawkeye", "Elsa Bloodstone", "Iron Man", "Hela", "Storm", "Scarlet Witch", "Black Widow", "Human Torch",
+        "Namor", "Winter Soldier", "Ultron", "Jubilee", "Mantis", "Luna Snow", "Adam Warlock", "Rocket Raccoon", "Gambit", "Invisible Woman"],
+        "synergies": ["Elsa Bloodstone", "Jeff The Land Shark", "The Punisher"]
     }
 ]

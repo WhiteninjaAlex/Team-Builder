@@ -1,10 +1,13 @@
 # Done:
 - Add a selector for building a comp based on heroes or players
-- Load hero data from JSON and let the user select heroes for a comp
+- Load hero data from jSON and let the user select heroes for a comp
 - Track each hero's role, playstyles, counters, and synergies
 - Show role counts, the most common playstyle, and counter frequencies
 - Identify synergies between heroes in the selected comp
 - Identify biggest counters
+
+# In progress:
+- filling hero data into jSON
 
 # To Do:
 - Implement team-based comp building using players and their rosters
@@ -18,3 +21,4 @@ Hero counter data is based on data provided by CounterWatch
 Hero affinity is based on Team-ups and data provided by Counterwatch
 
 All data is up to date with season 11
+hero_data.json needs to be udated every balance patch
