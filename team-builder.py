@@ -82,12 +82,12 @@ if builder_choice == "hero":
     for counter, count in hero_counters.items():
         print(f"{counter}: {count} times")
 
-    team_names = {hero.name for hero in selected_heroes}
+    team_members = {hero.name for hero in selected_heroes}
     reported_pairs = set()
 
     for hero in selected_heroes:
         for partner_name in hero.synergies:
-            if partner_name in team_names and partner_name != hero.name:
+            if partner_name in team_members and partner_name != hero.name:
                 pair = tuple(sorted((hero.name, partner_name)))
                 if pair not in reported_pairs:
                     print(f"{hero.name} has synergy with {partner_name}")
