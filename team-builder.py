@@ -28,10 +28,14 @@ builder_choice = selector()
 if builder_choice == "hero":
     print("You have chosen to build a hero-based comp.")
 
-    heroes_number = int(input("How many heroes would you like to include in your comp?\n"))
-    while heroes_number <1 or heroes_number > 6:
-        print("Please enter a number between 1 and 6.")
-        heroes_number = int(input())
+    while True:
+        try:
+            heroes_number = int(input("How many heroes would you like to include in your comp?\n"))
+            if 1 <= heroes_number <= 6:
+                break
+            print("Please enter a number between 1 and 6.")
+        except ValueError:
+            print("Please enter a whole number.")
 
     selected_heroes = []
     selected_hero_names = set()
