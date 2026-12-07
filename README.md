@@ -4,12 +4,13 @@
 - Track each hero's role, playstyles, counters, and synergies
 - Show role counts, the most common playstyle, and counter frequencies
 - Identify synergies between heroes in the selected comp
-- Identify biggest counters
+- Identify counters
 
 # In progress:
 - filling hero data into jSON
 
 # To Do:
+-sort counters to display max 6, as a seperate ban suggestion
 - Implement team-based comp building using players and their rosters
 - Add player preferences and weights
 - Create three teams with the most synergy: poke, dive, and brawl
