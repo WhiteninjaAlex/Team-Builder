@@ -148,170 +148,170 @@
         "name": "Emma Frost",
         "aliases": ["Emma", "Emma Grace Frost", "White Queen"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Brawl"],
+        "counters": ["Devil Dinosaur", "Wolverine", "Rocket Raccoon", "Invisible Woman", "Jeff The Land Shark"],
+        "synergies": ["Magneto", "PsyLocke", "Luna Snow", "Mantis"]
     },
     {
         "name": "Gambit",
         "aliases": ["Mr. X", "Cajun", "Death", "Avatar Of Death", "Remy", "LeBeau", "Remy LeBeau"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Dive"],
+        "counters": ["Venom", "Black Panther", "Spider-Man"],
+        "synergies": ["Wolverine", "Cyclops", "Magneto", "Jubilee", "Tankpool", "Stratpool", "Dpspool", "Rogue"]
     },
     {
         "name": "Gorr The God Butcher",
         "aliases": ["Gorr", "God Butcher", "Gor", "The Butcher", "Butcher", "God Killer", "Gorr The God Killer"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Peni Parker", "Devil Dinosaur", "Rogue", "Iron Man", "Human Torch", "Storm", "Ultron"],
+        "synergies": ["Hela", "Venom"]
     },
     {
         "name": "Groot",
         "aliases": ["I AM GROOT", "Gru", "Groo", "Root", "Grooot", "Grot", "Grotte", "King Groot"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
+        "playstyles": ["Brawl"],
+        "counters": ["Devil Dinosaur", "The Thing", "Wolverine", "Iron Fist", "Jubilee"],
         "synergies": []
     },
     {
         "name": "Hawkeye",
         "aliases": ["Hawk", "Ronin", "Hawkguy", "Clint Barton", "Barton"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke"],
+        "counters": ["Magneto", "Captain America", "Black Panther", "Black Cat", "Black Widow", "Daredevil", "Spider-Man", "Invisible Woman", "Mantis", "Rocket Raccoon", "Cloak and Dagger", "Adam Warlock", "Jeff The Land Shark"],
+        "synergies": ["Cloak and Dagger", "PsyLocke", "Black Widow"]
     },
     {
         "name": "Hela",
         "aliases": ["Hel", "Queen Of Hel", "Queen Of Death", "Helen"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke"],
+        "counters": ["Magneto", "Captain America", "Black Panther", "Daredevil", "Black Cat", "Black Widow", "Invisible Woman", "Mantis", "Cloak and Dagger", "Luna Snow"],
+        "synergies": ["Loki", "Venom", "Namor", "Thor", "Pheonix", "Tankpool", "Stratpool", "Dpspool", "Gorr The God Butcher"]
     },
     {
         "name": "Human Torch",
         "aliases": ["Torch", "Spider-Man's Boyfriend", "Johnny", "Johnny Storm", "Fire Guy"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Dive", "Poke"],
+        "counters": ["Angela", "Tankpool", "The Hood", "Spider-Man", "Star Lord", "Storm", "Iron Man", "Black Widow", "Ultron"],
+        "synergies": ["Jubilee", "Storm", "Invisible Woman", "The Thing"]
     },
     {
         "name": "Invisible Woman",
         "aliases": ["Invis", "Invisible", "Sue", "Sue Storm", "Susan Storm", "Susan", "Malice"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Brawl"],
+        "counters": ["Captain America", "Venom", "Bruce Banner", "Daredevil", "Black Panther", "Black Cat", "Spider-Man", "Magik", "Dpspool", "Human Torch", "Blade", "Rocket Raccoon"],
+        "synergies": ["Docter Strange", "Human Torch", "Mister Fantastic", "The Thing"]
     },
     {
         "name": "Iron Fist",
         "aliases": ["Fist", "Danny Rand", "Daniel Thomas Rand", "Lin Lie", "Lin Shao", "Shou-Lao"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl", "Dive"],
+        "counters": ["Peni Parker", "Scarlet Witch", "White Fox"],
+        "synergies": ["White Fox", "The Thing", "Daredevil"]
     },
     {
         "name": "Iron Man",
         "aliases": ["Tony", "Tony Stark", "Mr Stark", "Mr. Stark", "Anthony Stark"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke"],
+        "counters": ["Tankpool", "Spider-Man", "Black Widow", "The Punisher", "Dpspool", "Black Cat", "Psylocke", "Star-Lord", "Hela", "Adam Warlock", "Rocket Raccoon"],
+        "synergies": ["Ultron", "Squirrel Girl", "Bruce Banner", "Thor"]
     },
     {
         "name": "Jeff The Land Shark",
         "aliases": ["Jeff", "Jeffy", "Jenferson", "Jelly Bean", "Fih", "Fish", "Jeff The Landshark", "Avatar Of Evil", "Satan", "Jeffrey", "Jeffy-Boy", "Venom-Jeff", "JeffPool", "Jeff-Pool",
-                    "Jeffos", "God", "Jaws", "Tuna", "Epstein", "Jeffrey Epstein", "Dahmer", "Jeffrey Dahmer"],
+                    "Jeffnos", "God", "Jaws", "Tuna", "Epstein", "Jeffrey Epstein", "Dahmer", "Jeffrey Dahmer", "Jeffos"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Brawl"],
+        "counters": ["Captain America", "Black Panther","Spider-Man", "Black Cat", "Daredevil", "Blade", "Squirrel Girl", "Magik"],
+        "synergies": ["Storm", "Venom", "Groot", "Devil Dinosaur", "Dpspool", "Stratpool", "Tankpool"]
     },
     {
         "name": "Jubilee",
         "aliases": ["Jubilation Lee", "Jubi", "Jub", "Jubilation", "Jubes"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Dive"],
+        "counters": ["Black Panther", "Spider-Man", "Moon Knight", "Magik", "Human Torch", "Daredevil", "Blade"],
+        "synergies": ["Human Torch", "Scarlet Witch", "Gambit", "The Hood", "Blade"]
     },
     {
         "name": "Loki",
         "aliases": ["Low-Key", "Laufeyson", "Loki Laufeyson", "God Of Mischief", "Loki Odinson", "God Of Stories"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Dive"],
+        "counters": ["Venom", "Bruce Banner", "Angela", "Spider-Man", "Black Cat", "Black Panther", "Daredevil", "Magik", "Adam Warlock", "Dpspool"],
+        "synergies": ["Mantis", "Hela", "Angela"]
     },
     {
         "name": "Luna Snow",
         "aliases": ["Luna", "Snow", "K-Pop Star", "K-pop", "Dumbass"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Dive"],
+        "counters": ["Captain America", "Black Panther", "Daredevil", "Black Cat", "Blade", "Dpspool", "Jeff The Land Shark", "Nightcrawler"],
+        "synergies": ["Cloak and Dagger", "White Fox", "Adam Warlock", "Namor", "Emma Frost"]
     },
     {
         "name": "Magik",
         "aliases": ["Magick", "Magic", "Illyana", "Illyana Rasputina"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Peni Parker", "The Thing", "Rogue", "Thor", "Human Torch", "Mister Fantastic", "Gorr The God Bucher"],
+        "synergies": ["Black Panther", "Docter Strange", "The Hood", "Nightcrawler"]
     },
     {
         "name": "Magneto",
         "aliases": ["Mags", "Mag", "Fear", "Toes", "Magnet Toes", "Magnetic Toes", "Magnus", "Eric", "Max", "Eisenhardt", "Max Eisenhardt", "Eric Lensher", "Eric Magnus", "Peace", "Professor M", "M"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Brawl"],
+        "counters": ["Emma Frost", "The Thing", "Devil Dinosaur", "Docter Strange", "The Hood", "Angela", "Groot", "Wolverine", "Iron Fist", "Nightcrawler", "Rocket Raccoon"],
+        "synergies": ["Scarlet Witch", "Emma Frost", "Gambit", "Rogue"]
     },
     {
         "name": "Mantis",
         "aliases": ["Mandy", "Lorelei"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl", "Poke"],
+        "counters": ["Venom", "Black Panther", "Black Cat", "Spider-Man", "Magik", "Gorr The God Butcher", "Daredevil", "Blade", "Dpspool", "Nightcrawler"],
+        "synergies": ["Emma Frost", "Loki", "Star-Lord", "Adam Warlock", "Groot"]
     },
     {
         "name": "Mister Fantastic",
         "aliases": ["Fent", "Fantastic", "Reed", "Reed Richards", "Richards"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl"],
+        "counters": ["Devil Dinosaur", "The Thing", "Peni Parker", "Groot", "Emma Frost", "Thor", "Venom", "Ultron", "Wolverine"],
+        "synergies": ["Rocket Raccoon", "The Thing", "Invisible Woman"]
     },
     {
         "name": "Moon Knight",
         "aliases": ["MK", "Marc Spector", "Mr. Knight", "Khonshu", "The Moon", "Grant", "Spector", "Jake", "Steven Grant", "Jake Lockley"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke"],
+        "counters": ["Angela", "Captain America", "Spider-Man", "Black Panther", "Human Torch", "Iron Man", "Black Cat", "Storm", "Ultron", "Rocket"],
+        "synergies": ["Cloak and Dagger", "Elsa Bloodstone", "Blade", "The Hood"]
     },
     {
         "name": "Namor",
         "aliases": ["N'Amor", "McKenzie", "Namor McKenzie", "Sub-Mariner", "The First Mutant", "King Of The Seas", "Sea-King"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke"],
+        "counters": ["Magneto", "Groot", "Doctor Strange", "Black Widow", "Hela", "Rocket Raccoon", "Invisible Woman", "Mantis", "Loki", "Jeff The Land Shark", "Cloak and Dagger"],
+        "synergies": ["Hela", "Luna Snow", "Bruce Banner"]
     },
     {
         "name": "Nightcrawler",
         "aliases": ["Kurt", "Kurt Wagner", "Crawller", "Crawler", "Nightcrawller", "Wagner", "German", "The Amazing Nightcrawler", "Uncanny Spider-Man"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Captain America", "Bruce Banner", "Venom", "Rogue", "Angela", "Groot", "Doctor Strange", "Thor", "Mister Fantastic", "Moon Knight", "Spider-Man"],
+        "synergies": ["Magik", "Rogue"]
     },
     {
         "name": "Peni Parker",
@@ -379,7 +379,7 @@
     },
     {
         "name": "Star-Lord",
-        "aliases": ["Quill", "Peter Quill", "Nova", "Lord Of The Stars", "Master OF The Sun"],
+        "aliases": ["Quill", "Peter Quill", "Nova", "Lord Of The Stars", "Master OF The Sun", "Star Lord"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
