@@ -358,65 +358,65 @@
         "name": "Scarlet Witch",
         "aliases": ["Wanda", "Scarlet Bitch", "Maximoff", "Wanda Maximoff"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl", "Dive"],
+        "counters": ["Doctor Strange", "Hela", "Hawkeye", "Squirrel Girl", "Namor", "Moon Knight", "The Punisher", "Ultron", "Invisible Woman", "Rocket Raccoon", "Adam Warlock", "Loki"],
+        "synergies": ["Magneto", "Doctor Strange", "Jubilee", "The Hood"]
     },
     {
         "name": "Spider-Man",
         "aliases": ["SpiderMan", "Spider Man", "Spidey", "Spider", "Peter Parker", "Parker", "Pete"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Dive"],
+        "counters": ["The Thing", "Angela", "Doctor Strange", "Devil Dinosaur", "Thor", "Rogue", "Venom", "Groot", "Magneto", "Bruce Banner", "Captain America", "Tankpool", "Emma Frost", "Peni Parker", "Mister Fantastic", "Gorr The God Butcher", "Namor", "Magik", "Daredevil"],
+        "synergies": ["Squirrel Girl", "Venom", "Peni Parker", "Black Cat"]
     },
     {
         "name": "Squirrel Girl",
         "aliases": ["SG", "Squirrel", "Doreen", "Doreen Green"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Brawl"],
+        "counters": ["Venom", "Spider-Man", "Black Panther", "Human Torch", "Storm", "Iron Man", "Black Cat", "Daredevil", "Ultron", "Rocket Raccoon"],
+        "synergies": ["Rocket Raccoon", "Iron Man", "Spider-Man"]
     },
     {
         "name": "Star-Lord",
         "aliases": ["Quill", "Peter Quill", "Nova", "Lord Of The Stars", "Master OF The Sun", "Star Lord"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Dive"],
+        "counters": ["Magneto", "Mister Fantastic", "Black Widow", "Daredevil"],
+        "synergies": ["Mantis", "Groot", "Adam Warlock", "Angela"]
     },
     {
         "name": "Storm",
         "aliases": ["Ororo Munroe", "Ororo", "Life"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Dive"],
+        "counters": ["The Hood", "Tankpool", "Doctor Strange", "Black Widow", "Spider-Man", "Psylocke", "Hela", "The Punisher", "Adam Warlock", "Rocket Raccoon"],
+        "synergies": ["Thor", "Jeff The Land Shark", "Human Torch", "Black Panther", "Adam Warlock"]
     },
     {
         "name": "The Hood",
         "aliases": ["Parker Robbins", "Robbins", "Gangster", "Gangsta", "Thug Life", "Hood", "Lord Hood", "Parker Davis Robbins"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke"],
+        "counters": ["Wolverine", "Iron Fist", "Scarlet Witch", "Nightcrawler", "Invisible Woman", "Jeff The Land Shark", "Jubilee", "Cloak and Dagger", "Rocket Raccoon"],
+        "synergies": ["Cloak and Dagger", "Magik", "Jubilee", "Scarlet Witch", "Moon Knight"]
     },
     {
         "name": "The Punisher",
         "aliases": ["Puni", "Punisher", "Frank", "Frank Castle", "Castle", "Francis Castle", "Francis"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Brawl"],
+        "counters": ["Black Panther", "Black Widow", "Black Cat", "Magik", "Invisible Woman", "Nightcrawler", "Rocket Raccoon", "Cloak and Dagger", "Luna Snow", "Jubilee", "Mantis", "Gambit", "Jeff The Land Shark"],
+        "synergies": ["Rocket Raccoon", "Daredevil", "Winter Soldier", "Devil Dinosaur"]
     },
     {
         "name": "The Thing",
         "aliases": ["Thing", "Thingaling", "Ben", "Benjamin", "Benjamin Grimm", "Grimm", "Ben Grimm"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl"],
+        "counters": ["Peni Parker", "Devil Dinosaur", "The Punisher", "Scarlet Witch", "Wolverine", "Phoenix", "Hawkeye", "Squirrel Girl", "Iron Man", "Moon Knight", "Elsa Bloodstone", "Hela", "Ultron", "Luna Snow"],
+        "synergies": ["Mister Fantastic", "Human Torch", "Invisible Woman", "Iron Fist"]
     },
     {
         "name": "Thor",

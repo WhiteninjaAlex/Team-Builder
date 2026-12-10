@@ -4,12 +4,23 @@ def normalize_name(name):
     return " ".join(name.casefold().split())
 
 
+class ExitRequested(Exception):
+    pass
+
+
+def get_input(prompt=""):
+    value = input(prompt)
+    if value.strip().casefold() == "exit":
+        raise ExitRequested
+    return value
+
+
 def selector():
-    print("Would you like to build a hero-based comp or a team-based comp?\ntype 'hero' or 'team':")
-    builder = input()
-    while builder not in ("hero", "team"):
+    print("Would you like to build a hero-based comp or a player-based comp?\ntype 'hero', 'player', or 'exit' to quit:")
+    builder = get_input()
+    while builder not in ("hero", "player"):
         print("Try again")
-        builder = input()
+        builder = get_input()
     return builder
 
 
@@ -44,14 +55,14 @@ with open("hero_data.json", "r") as f:
 
 def lookup_hero(prompt):
     while True:
-        hero_name = input(prompt)
+        hero_name = get_input(prompt)
         hero = heroes_by_name.get(normalize_name(hero_name))
         if hero is None:
             print("Hero not found. Please try again.")
             continue
 
         while True:
-            confirmation = input(f"Did you mean {hero.name}? (y/n): ").strip().casefold()
+            confirmation = get_input(f"Did you mean {hero.name}? (y/n): ").strip().casefold()
             if confirmation in ("y", "yes"):
                 return hero
             if confirmation in ("n", "no"):
@@ -74,7 +85,7 @@ def run_builder():
 
         while True:
             try:
-                heroes_number = int(input("How many heroes would you like to include in your comp?\n"))
+                heroes_number = int(get_input("How many heroes would you like to include in your comp?\n"))
                 if 1 <= heroes_number <= 6:
                     break
                 print("Please enter a number between 1 and 6.")
@@ -167,15 +178,18 @@ def run_builder():
 
 
 def main():
-    while True:
-        run_builder()
+    try:
         while True:
-            restart = input("Would you like to restart? (y/n): ").strip().casefold()
-            if restart in ("y", "yes", "n", "no"):
+            run_builder()
+            while True:
+                restart = get_input("Would you like to restart? (y/n or exit): ").strip().casefold()
+                if restart in ("y", "yes", "n", "no"):
+                    break
+                print("Please answer y or n, or type exit.")
+            if restart in ("n", "no"):
                 break
-            print("Please answer y or n.")
-        if restart in ("n", "no"):
-            break
+    except ExitRequested:
+        print("Exiting.")
 
 
 if __name__ == "__main__":
