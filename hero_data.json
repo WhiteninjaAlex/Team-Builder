@@ -317,41 +317,42 @@
         "name": "Peni Parker",
         "aliases": ["Peni", "Penis Parker", "SP//dr"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Brawl"],
+        "counters": ["The Hood", "The Punisher", "Hawkeye", "Phoenix", "Black Widow", "Squirrel Girl", "Storm", "Hela", "Winter Soldier", "Elsa Bloodstone", "Rocket Raccoon", "Mantis", "Invisible Woman", "Jubilee",
+                    "Luna Snow", "Ultron", "Adam Warlock", "Cloak and Dagger"],
+        "synergies": ["Spider-Man", "Ultron", "Black Panther", "Rocket Raccoon"]
     },
     {
         "name": "Phoenix",
         "aliases": ["Pheonix", "Jean Grey", "Jean Gray", "Jean"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Dive"],
+        "counters": ["Magneto", "Black Panther", "Squirrel Girl", "Black Widow", "Moon Knight", "Invisible Woman", "Cloak and Dagger", "Luna Snow", "Rocket Raccoon", "Adam Warlock", "Mantis"],
+        "synergies": ["Black Widow", "Venom", "Hela", "Rogue", "Cyclops"]
     },
     {
         "name": "Psylocke",
         "aliases": ["Sai", "Psy", "Kwannon", "Butterlfy"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Daredevil", "Black Panther", "Black Cat", "Magik", "Mister Fantastic", "Spider-Man"],
+        "synergies": ["Emma Frost", "Hawkeye", "Cloak and Dagger", "White Fox"]
     },
     {
         "name": "Rocket Raccoon",
         "aliases": ["Rocket", "Raccoon", "Rocky", "Fuzzy"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke"],
+        "counters": ["Angela", "Captain America", "Venom", "Bruce Banner", "Black Panther", "Daredevil", "Black Cat", "Spider-Man", "Iron Fist", "Magik", "Human Torch", "Blade", "Gorr The God Butcher", "Psylocke", "Star-Lord", "Dpspool"],
+        "synergies": ["The Punisher", "Groot", "Squirrel Girl", "Mister Fantastic", "Peni Parker"]
     },
     {
         "name": "Rogue",
         "aliases": ["Rouge", "Mrs. X", "Mrs X", "Anna Marie", "Anne-Marie", "Anna  Marie LeBEau,"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl", "Rogue"],
+        "counters": ["Devil Dinosaur", "Peni Parker", "The Thing", "Wolverine", "Scarlet Witch", "Jubilee"],
+        "synergies": ["Phoenix", "Gambit", "Magneto", "Nightcrawler"]
     },
     {
         "name": "Scarlet Witch",
