@@ -1,7 +1,7 @@
 [
     {
         "name": "Adam Warlock",
-        "aliases": [],
+        "aliases": ["Warlock", "Adam", "Chadam", "Chad", "Magus", "The Magus"],
         "role": "Strategist",
         "playstyles": ["Poke"],
         "counters": ["Docter Strannge", "Venom", "Black Panther", "Daredevil", "Spider-Man", "Black Cat", "Dpspool", "Blade", "Gorr The God Butcher"],
@@ -9,7 +9,7 @@
     },
     {
         "name": "Angela",
-        "aliases": [],
+        "aliases": ["Aldrif","Angel"],
         "role": "Vanguard",
         "playstyles": ["Brawl", "Dive"],
         "counters": ["Devil Dinosaur", "The Thing", "Thor", "Rogue", "Peni Parker","Wolverine", "Elsa Bloodstone", "Gorr The God Butcher", "White Fox"],
@@ -17,7 +17,7 @@
     },
     {
         "name": "Black Cat",
-        "aliases": [],
+        "aliases": ["Thief", "Cat", "Felicia", "BC"],
         "role": "Duelist",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["The Thing", "Devil Dinosaur", "Peni Parker", "Rogue", "Angela", "Venom", "Thor", "Magneto", "Emma Frost", "Bruce Banner", "Docter Strange", "Groot", "Gorr The God Butcher", "Mister Fantastic", "Daredevil"],
@@ -25,7 +25,7 @@
     },
     {
         "name": "Black Panther",
-        "aliases": ["T'Challa"],
+        "aliases": ["T'Challa", "BP", "Panther"],
         "role": "Duelist",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["Thing", "Peni Parker", "Angela", "Thor", "Rogue", "Venom", "Devil Dinosaur", "Groot", "Captain America", "Bruce Banner", "Magneto", "Tankpool", "The Hood", "Docter Strange", "Mister Fantastic", "Human Torch", "Daredevil"],
@@ -33,7 +33,7 @@
     },
     {
         "name": "Black Widow",
-        "aliases": [],
+        "aliases": ["Widow", "Romanoff", "Natalia Romanoff", "BW"],
         "role": "Duelist",
         "playstyles": ["Poke", "Dive"],
         "counters": ["Captain America", "Angela", "Magneto", "Docter Strange", "Black Panther", "Daredevil", "Black Cat", "Magik", "Iron Fist", "Invisible Woman", "Cloak and Dagger", "Nightcrawler", "White Fox", "Jeff The Land Shark", "Blade"],
@@ -41,7 +41,7 @@
     },
     {
         "name": "Blade",
-        "aliases": [],
+        "aliases": ["Vengeance Inspector", "Daywalker", "Wesley", "Vampire Hunter", "Eric Brooks"],
         "role": "Duelist",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["Peni Parker", "Human Torch", "Storm", "Iron Man", "Scarlet Witch", "Ultron"],
@@ -49,7 +49,7 @@
     },
     {
         "name": "Bruce Banner",
-        "aliases": ["Hulk"],
+        "aliases": ["Hulk", "The Incredible Hulk", "Banner", "Joe Fixit"],
         "role": "Vanguard",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["Devil Dinosaur", "Peni Parker", "The Hood", "Tankpool", "Groot", "Rogue", "Star Lord", "Elsa Bloodstone"],
@@ -57,7 +57,7 @@
     },
     {
         "name": "Captain America",
-        "aliases": ["Cap"],
+        "aliases": ["Cap", "Captain", "Steve Rogers"],
         "role": "Vanguard",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["Devil Dinosaur", "Peni Parker", "The Thing", "Rogue", "Iron Man", "Wolverine", "Storm", "Ultron"],
@@ -65,7 +65,7 @@
     },
     {
         "name": "Cloak and Dagger",
-        "aliases": ["Cloak & Dagger"],
+        "aliases": ["Cloak & Dagger", "Cloak", "Dagger", "CnD"],
         "role": "Strategist",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["Bruce Banner", "Captain America", "Angela", "Doctor Strange", "Venom", "Black Panther", "Magik", "Blade", "Daredevil", "Black Cat", "Wolverine", "Gorr The God Butcher", "Spider-Man", "Nightcrawler"],
@@ -73,7 +73,7 @@
     },
     {
         "name": "Cyclops",
-        "aliases": [],
+        "aliases": ["Scott", "Scott Summers"],
         "role": "Duelist",
         "playstyles": ["Poke"],
         "counters": ["Black Widow", "Black Panther", "Storm", "Magneto", "Rocket Raccoon", "Cloak and Dagger", "Nightcrawler", "Mantis", "Jubilee"],
@@ -81,7 +81,7 @@
     },
     {
         "name": "Daredevil",
-        "aliases": ["Matt Murdock"],
+        "aliases": ["Matt Murdock","Lawyer", "DD", "Diddy", "P.Diddy"],
         "role": "Duelist",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["Peni Parker", "Devil Dinosaur", "Rogue", "The Thing", "Venom", "Groot", "Thor", "Captain America", "Bruce Banner", "Tankpool", "Angela", "Mister Fantastic", "Gorr The God Bucher"],
@@ -89,7 +89,7 @@
     },
     {
         "name": "Devil Dinosaur",
-        "aliases": [],
+        "aliases": ["Dino", "T-Rex","Dinosaur"],
         "role": "Vanguard",
         "playstyles": ["Brawl"],
         "counters": ["Squirrel Girl", "The Punisher", "Pheonix", "Moon Knight", "Wolverine", "Cyclops", "Hawkeye", "Elsa Bloodstone", "Iron Man", "Hela", "Storm", "Scarlet Witch", "Black Widow", "Human Torch",
@@ -98,7 +98,7 @@
     },
     {
         "name": "Doctor Strange",
-        "aliases": ["Doc Strange", "Dr Strange", "Docter Strange", "Docter Strannge"],
+        "aliases": ["Doc Strange", "Dr Strange", "Docter Strange", "Docter Strannge", "Strange", "Stephen", "Steven", "Stephen Strange", "Steven Strange"],
         "role": "Vanguard",
         "playstyles": ["Poke", "Dive"],
         "counters": ["Devil Dinosaur", "The Thing", "Emma Frost", "Wolverine", "Iron Fist", "Blade"],
@@ -106,7 +106,7 @@
     },
     {
         "name": "Dpspool",
-        "aliases": [],
+        "aliases": ["Deadpool DPS", "DPS Deadpool", "Deadpool Duelist", "Duelist Deadpool", "Dps-Pool"],
         "role": "Duelist",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["The Thing", "Venom", "Rogue"],
@@ -114,7 +114,7 @@
     },
     {
         "name": "Stratpool",
-        "aliases": [],
+        "aliases": ["Healer Deadpool", "Deadpool healer", "Strategist pool", "Strat pool", "Deadpool Strategist", "Strat-Pool"],
         "role": "Strategist",
         "playstyles": ["Brawl", "Poke"],
         "counters": ["Blade", "Moon Knight", "Magik"],
@@ -122,7 +122,7 @@
     },
     {
         "name": "Tankpool",
-        "aliases": [],
+        "aliases": ["Vanguard Deadpool", "Tank Deadpool", "Deadpool Tank", "Deadpool Vanguard", "Tank-Pool"],
         "role": "Vanguard",
         "playstyles": ["Brawl", "Dive"],
         "counters": ["Mantis", "White Fox", "Jubilee", "Cloak and Dagger"],
@@ -130,15 +130,15 @@
     },
     {
         "name": "Dracula",
-        "aliases": [],
+        "aliases": ["Vlad Dracula Tepes", "Count Dracula", "Vlad Dracula", "Vlad", "Vampire", "Vampyre", "Vlad The Impaler", "Lord Of Vampires"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
         "synergies": []
     },
     {
-        "name": "Else Bloodstone",
-        "aliases": [],
+        "name": "Elsa Bloodstone",
+        "aliases": ["Bloodstone", "Elsa", "Else"],
         "role": "Duelist",
         "playstyles": ["Poke, Brawl"],
         "counters": ["Nightcrawler", "Squirrel Girl", "Moon Knight", "Black Widow", "Jeff The Land Shark", "Invisible Woman", "Rocket Raccoon", "Cloak and Dagger", "Loki", "Mantis", "Jubilee", "Gambit", "White Fox"],
@@ -146,7 +146,7 @@
     },
     {
         "name": "Emma Frost",
-        "aliases": [],
+        "aliases": ["Emma", "Emma Grace Frost", "White Queen"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
@@ -154,7 +154,7 @@
     },
     {
         "name": "Gambit",
-        "aliases": [],
+        "aliases": ["Mr. X", "Cajun", "Death", "Avatar Of Death", "Remy", "LeBeau", "Remy LeBeau"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -162,7 +162,7 @@
     },
     {
         "name": "Gorr The God Butcher",
-        "aliases": [],
+        "aliases": ["Gorr", "God Butcher", "Gor", "The Butcher", "Butcher", "God Killer", "Gorr The God Killer"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -170,7 +170,7 @@
     },
     {
         "name": "Groot",
-        "aliases": [],
+        "aliases": ["I AM GROOT", "Gru", "Groo", "Root", "Grooot", "Grot", "Grotte", "King Groot"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
@@ -178,7 +178,7 @@
     },
     {
         "name": "Hawkeye",
-        "aliases": [],
+        "aliases": ["Hawk", "Ronin", "Hawkguy", "Clint Barton", "Barton"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -186,7 +186,7 @@
     },
     {
         "name": "Hela",
-        "aliases": [],
+        "aliases": ["Hel", "Queen Of Hel", "Queen Of Death", "Helen"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -194,7 +194,7 @@
     },
     {
         "name": "Human Torch",
-        "aliases": [],
+        "aliases": ["Torch", "Spider-Man's Boyfriend", "Johnny", "Johnny Storm", "Fire Guy"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -202,7 +202,7 @@
     },
     {
         "name": "Invisible Woman",
-        "aliases": [],
+        "aliases": ["Invis", "Invisible", "Sue", "Sue Storm", "Susan Storm", "Susan", "Malice"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -210,7 +210,7 @@
     },
     {
         "name": "Iron Fist",
-        "aliases": [],
+        "aliases": ["Fist", "Danny Rand", "Daniel Thomas Rand", "Lin Lie", "Lin Shao", "Shou-Lao"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -218,7 +218,7 @@
     },
     {
         "name": "Iron Man",
-        "aliases": [],
+        "aliases": ["Tony", "Tony Stark", "Mr Stark", "Mr. Stark", "Anthony Stark"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -226,7 +226,8 @@
     },
     {
         "name": "Jeff The Land Shark",
-        "aliases": [],
+        "aliases": ["Jeff", "Jeffy", "Jenferson", "Jelly Bean", "Fih", "Fish", "Jeff The Landshark", "Avatar Of Evil", "Satan", "Jeffrey", "Jeffy-Boy", "Venom-Jeff", "JeffPool", "Jeff-Pool",
+                    "Jeffos", "God", "Jaws", "Tuna", "Epstein", "Jeffrey Epstein", "Dahmer", "Jeffrey Dahmer"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -234,7 +235,7 @@
     },
     {
         "name": "Jubilee",
-        "aliases": [],
+        "aliases": ["Jubilation Lee", "Jubi", "Jub", "Jubilation", "Jubes"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -242,7 +243,7 @@
     },
     {
         "name": "Loki",
-        "aliases": [],
+        "aliases": ["Low-Key", "Laufeyson", "Loki Laufeyson", "God Of Mischief", "Loki Odinson", "God Of Stories"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -250,7 +251,7 @@
     },
     {
         "name": "Luna Snow",
-        "aliases": [],
+        "aliases": ["Luna", "Snow", "K-Pop Star", "K-pop", "Dumbass"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -258,7 +259,7 @@
     },
     {
         "name": "Magik",
-        "aliases": [],
+        "aliases": ["Magick", "Magic", "Illyana", "Illyana Rasputina"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -266,7 +267,7 @@
     },
     {
         "name": "Magneto",
-        "aliases": [],
+        "aliases": ["Mags", "Mag", "Fear", "Toes", "Magnet Toes", "Magnetic Toes", "Magnus", "Eric", "Max", "Eisenhardt", "Max Eisenhardt", "Eric Lensher", "Eric Magnus", "Peace", "Professor M", "M"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
@@ -274,7 +275,7 @@
     },
     {
         "name": "Mantis",
-        "aliases": [],
+        "aliases": ["Mandy", "Lorelei"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -282,7 +283,7 @@
     },
     {
         "name": "Mister Fantastic",
-        "aliases": [],
+        "aliases": ["Fent", "Fantastic", "Reed", "Reed Richards", "Richards"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -290,7 +291,7 @@
     },
     {
         "name": "Moon Knight",
-        "aliases": [],
+        "aliases": ["MK", "Marc Spector", "Mr. Knight", "Khonshu", "The Moon", "Grant", "Spector", "Jake", "Steven Grant", "Jake Lockley"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -298,7 +299,7 @@
     },
     {
         "name": "Namor",
-        "aliases": [],
+        "aliases": ["N'Amor", "McKenzie", "Namor McKenzie", "Sub-Mariner", "The First Mutant", "King Of The Seas", "Sea-King"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -306,7 +307,7 @@
     },
     {
         "name": "Nightcrawler",
-        "aliases": [],
+        "aliases": ["Kurt", "Kurt Wagner", "Crawller", "Crawler", "Nightcrawller", "Wagner", "German", "The Amazing Nightcrawler", "Uncanny Spider-Man"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -314,7 +315,7 @@
     },
     {
         "name": "Peni Parker",
-        "aliases": [],
+        "aliases": ["Peni", "Penis Parker", "SP//dr"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
@@ -322,7 +323,7 @@
     },
     {
         "name": "Phoenix",
-        "aliases": ["Pheonix"],
+        "aliases": ["Pheonix", "Jean Grey", "Jean Gray", "Jean"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -330,7 +331,7 @@
     },
     {
         "name": "Psylocke",
-        "aliases": [],
+        "aliases": ["Sai", "Psy", "Kwannon", "Butterlfy"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -338,7 +339,7 @@
     },
     {
         "name": "Rocket Raccoon",
-        "aliases": [],
+        "aliases": ["Rocket", "Raccoon", "Rocky", "Fuzzy"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -346,7 +347,7 @@
     },
     {
         "name": "Rogue",
-        "aliases": [],
+        "aliases": ["Rouge", "Mrs. X", "Mrs X", "Anna Marie", "Anne-Marie", "Anna  Marie LeBEau,"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
@@ -354,7 +355,7 @@
     },
     {
         "name": "Scarlet Witch",
-        "aliases": [],
+        "aliases": ["Wanda", "Scarlet Bitch", "Maximoff", "Wanda Maximoff"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -362,7 +363,7 @@
     },
     {
         "name": "Spider-Man",
-        "aliases": [],
+        "aliases": ["SpiderMan", "Spider Man", "Spidey", "Spider", "Peter Parker", "Parker", "Pete"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -370,7 +371,7 @@
     },
     {
         "name": "Squirrel Girl",
-        "aliases": [],
+        "aliases": ["SG", "Squirrel", "Doreen", "Doreen Green"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -378,7 +379,7 @@
     },
     {
         "name": "Star-Lord",
-        "aliases": [],
+        "aliases": ["Quill", "Peter Quill", "Nova", "Lord Of The Stars", "Master OF The Sun"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -386,7 +387,7 @@
     },
     {
         "name": "Storm",
-        "aliases": [],
+        "aliases": ["Ororo Munroe", "Ororo", "Life"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -394,7 +395,7 @@
     },
     {
         "name": "The Hood",
-        "aliases": [],
+        "aliases": ["Parker Robbins", "Robbins", "Gangster", "Gangsta", "Thug Life", "Hood", "Lord Hood", "Parker Davis Robbins"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
@@ -402,7 +403,7 @@
     },
     {
         "name": "The Punisher",
-        "aliases": [],
+        "aliases": ["Puni", "Punisher", "Frank", "Frank Castle", "Castle", "Francis Castle", "Francis"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -410,7 +411,7 @@
     },
     {
         "name": "The Thing",
-        "aliases": [],
+        "aliases": ["Thing", "Thingaling", "Ben", "Benjamin", "Benjamin Grimm", "Grimm", "Ben Grimm"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
@@ -418,7 +419,7 @@
     },
     {
         "name": "Thor",
-        "aliases": [],
+        "aliases": ["Odinson", "Thor Odinson", "God Of Thunder", "Mightiest Avenger", "Immortal Thor", "Unworthy Thor"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
@@ -426,7 +427,7 @@
     },
     {
         "name": "Ultron",
-        "aliases": [],
+        "aliases": ["Tin-Man", "Tin ke dabbe", "Ultron Pym"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -434,7 +435,7 @@
     },
     {
         "name": "Venom",
-        "aliases": [],
+        "aliases": ["Eddie Brock", "Eddie", "Edward", "Dylan Brock", "MJ Watson", "Mac Gargan"],
         "role": "Vanguard",
         "playstyles": [],
         "counters": [],
@@ -442,7 +443,7 @@
     },
     {
         "name": "White Fox",
-        "aliases": [],
+        "aliases": ["Kumiho", "Fox", "WF", "Ami", "Ami Han", "Director Han"],
         "role": "Strategist",
         "playstyles": [],
         "counters": [],
@@ -450,7 +451,7 @@
     },
     {
         "name": "Winter Soldier",
-        "aliases": [],
+        "aliases": ["Bucky", "Barnes", "Bucky Barnes"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
@@ -458,7 +459,7 @@
     },
     {
         "name": "Wolverine",
-        "aliases": [],
+        "aliases": ["X-Man", "Logan", "James Howlett", "Weapon X", "Bub"],
         "role": "Duelist",
         "playstyles": [],
         "counters": [],
