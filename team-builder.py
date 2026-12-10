@@ -60,6 +60,13 @@ def lookup_hero(prompt):
             print("Please answer y or n.")
 
 
+def has_synergy_with(hero, other):
+    return any(
+        heroes_by_name.get(normalize_name(partner_name)) is other
+        for partner_name in hero.synergies
+    )
+
+
 def run_builder():
     builder_choice = selector()
     if builder_choice == "hero":
@@ -108,13 +115,39 @@ def run_builder():
         hero_counters = {}
         for hero in selected_heroes:
             for counter in hero.counters:
-                if counter in hero_counters:
-                    hero_counters[counter] += 1
+                counter_hero = heroes_by_name.get(normalize_name(counter))
+                counter_name = counter_hero.name if counter_hero else counter
+                if counter_name in hero_counters:
+                    hero_counters[counter_name] += 1
                 else:
-                    hero_counters[counter] = 1
+                    hero_counters[counter_name] = 1
         print("Your team is countered by:")
         for counter, count in hero_counters.items():
             print(f"{counter}: {count} times")
+
+        def counter_synergy_score(counter_name):
+            counter_hero = heroes_by_name.get(normalize_name(counter_name))
+            if counter_hero is None:
+                return 0
+            return sum(
+                has_synergy_with(hero, counter_hero) or has_synergy_with(counter_hero, hero)
+                for hero in selected_heroes
+            )
+
+        ranked_counters = sorted(
+            hero_counters.items(),
+            key=lambda item: (
+                -item[1],
+                counter_synergy_score(item[0]),
+                item[0].casefold(),
+            ),
+        )
+        print("Top 6 ban suggestions:")
+        if ranked_counters:
+            for counter, count in ranked_counters[:6]:
+                print(f"{counter}: {count} times")
+        else:
+            print("No counter data available.")
 
         team_members = {hero.name for hero in selected_heroes}
         reported_pairs = set()
