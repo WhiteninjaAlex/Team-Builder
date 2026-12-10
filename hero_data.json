@@ -174,7 +174,7 @@
         "role": "Vanguard",
         "playstyles": ["Brawl"],
         "counters": ["Devil Dinosaur", "The Thing", "Wolverine", "Iron Fist", "Jubilee"],
-        "synergies": []
+        "synergies": ["Rocket Raccoon", "Mantis", "Jeff The Land Shark", "Star-Lord"]
     },
     {
         "name": "Hawkeye",
