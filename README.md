@@ -5,6 +5,7 @@
 - Show role counts, the most common playstyle, and counter frequencies
 - Identify synergies between heroes in the selected comp
 - Identify counters
+- Added an alt-name dictionnary
 
 # In progress:
 - filling hero data into jSON
@@ -19,7 +20,11 @@
 - Try to improve user experience
 
 Hero counter data is based on data provided by CounterWatch
-Hero affinity is based on Team-ups and data provided by Counterwatch
+Hero affinity is based on Team-ups
+
+Currently, synergies are only based on team-ups, but will work on adding other types of synergies
+Will work on differentiating between hard-counters and soft-counters
+Also differentiating between main-playstyle and playstyles these heroes work with very well
 
 All data is up to date with season 11
 hero_data.json needs to be udated every balance patch
