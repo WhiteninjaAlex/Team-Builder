@@ -179,6 +179,7 @@ def run_builder():
             print("No synergies found among the selected heroes.")
 
     else:
+        print("The player-based team builder is a work in progress.")
         print("You have chosen to build a team-based comp.")
         player_roster = {}
         for i in range(6):
