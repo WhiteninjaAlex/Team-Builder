@@ -350,7 +350,7 @@
         "name": "Rogue",
         "aliases": ["Rouge", "Mrs. X", "Mrs X", "Anna Marie", "Anne-Marie", "Anna  Marie LeBEau,"],
         "role": "Vanguard",
-        "playstyles": ["Brawl", "Rogue"],
+        "playstyles": ["Brawl", "Dive"],
         "counters": ["Devil Dinosaur", "Peni Parker", "The Thing", "Wolverine", "Scarlet Witch", "Jubilee"],
         "synergies": ["Phoenix", "Gambit", "Magneto", "Nightcrawler"]
     },
@@ -422,48 +422,48 @@
         "name": "Thor",
         "aliases": ["Odinson", "Thor Odinson", "God Of Thunder", "Mightiest Avenger", "Immortal Thor", "Unworthy Thor"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl"],
+        "counters": ["Devil Dinosaur", "Peni Parker", "The Thing", "Emma Frost", "Tankpool", "Wolverine"],
+        "synergies": ["Storm", "Captain America", "Iron Man", "Hela", "Angela"]
     },
     {
         "name": "Ultron",
         "aliases": ["Tin-Man", "Tin ke dabbe", "Ultron Pym"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Poke", "Dive"],
+        "counters": ["Tankpool", "Spider-Man", "Black Widow", "Psylocke","The Punisher", "Black Cat", "Star Lord", "Hela", "Hawkeye", "Iron Fist", "Dpspool"],
+        "synergies": ["Iron Man", "Peni Parker", "Adam Warlock"]
     },
     {
         "name": "Venom",
         "aliases": ["Eddie Brock", "Eddie", "Edward", "Dylan Brock", "MJ Watson", "Mac Gargan"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Dive", "Brawl"],
+        "counters": ["Devil Dinosaur", "Peni Parker", "The Thing", "The Hood", "Wolverine", "The Punisher", "Phoenix"],
+        "synergies": ["Hela", "Blade", "Phoenix", "Spider-Man", "Jeff The Land Shark", "Gorr The God Butcher"]
     },
     {
         "name": "White Fox",
         "aliases": ["Kumiho", "Fox", "WF", "Ami", "Ami Han", "Director Han"],
         "role": "Strategist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl", "Dive"],
+        "counters": ["Venom", "Black Panther", "Squirrel Girl", "Moon Knight", "Human Torch", "Iron Man", "Storm"],
+        "synergies": ["Luna Snow", "Iron Fist", "Black Cat", "Psylocke"]
     },
     {
         "name": "Winter Soldier",
         "aliases": ["Bucky", "Barnes", "Bucky Barnes"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl", "Dive"],
+        "counters": ["Doctor Strange", "Moon Knight", "Squirrel Girl", "Invisible Woman", "Rocket Raccoon", "Jeff The Land Shark", "Loki", "Nightcrawler"],
+        "synergies": ["Captain America", "The Punisher", "Elsa Bloodstone"]
     },
     {
         "name": "Wolverine",
         "aliases": ["X-Man", "Logan", "James Howlett", "Weapon X", "Bub"],
         "role": "Duelist",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl", "Dive"],
+        "counters": ["Storm", "Iron Man", "Star-Lord", "Human Torch", "Scarlet Witch", "Elsa Bloodstone", "Phoenix", "Squirrel Girl", "Cyclops", "Moon Knight", "Psylocke", "Namor", "Ultron", "White Fox", "Jeff The Land Shark", "Stratpool", "Jubilee"],
+        "synergies": ["Bruce Banner", "Gambit", "Cyclops"]
     }
 ]

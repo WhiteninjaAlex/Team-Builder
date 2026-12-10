@@ -1,15 +1,15 @@
 # Done:
 - Add a selector for building a comp based on heroes or players
-- Load hero data from jSON and let the user select heroes for a comp
+- Load hero data from JSON and let the user select heroes for a comp
 - Track each hero's role, playstyles, counters, and synergies
 - Show role counts, the most common playstyle, and counter frequencies
 - Show the top six counter-based ban suggestions, preferring fewer team synergies and then alphabetical order for ties
 - Identify synergies between heroes in the selected comp
 - Identify counters
-- Added an alt-name dictionnary
+- Added an alt-name dictionary
 
 # In progress:
-- filling hero data into jSON
+- filling hero data into JSON
 
 # To Do:
 - Implement team-based comp building using players and their rosters
@@ -27,4 +27,4 @@ Will work on differentiating between hard-counters and soft-counters
 Also differentiating between main-playstyle and playstyles these heroes work with very well
 
 All data is up to date with season 11
-hero_data.json needs to be udated every balance patch
+hero_data.json needs to be updated every balance patch
