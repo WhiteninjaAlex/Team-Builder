@@ -422,7 +422,7 @@
         "name": "Thor",
         "aliases": ["Odinson", "Thor Odinson", "God Of Thunder", "Mightiest Avenger", "Immortal Thor", "Unworthy Thor"],
         "role": "Vanguard",
-        "playstyles": ["Brawl"],
+        "playstyles": ["Brawl", "Dive"],
         "counters": ["Devil Dinosaur", "Peni Parker", "The Thing", "Emma Frost", "Tankpool", "Wolverine"],
         "synergies": ["Storm", "Captain America", "Iron Man", "Hela", "Angela"]
     },
