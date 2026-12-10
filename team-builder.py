@@ -121,7 +121,17 @@ def run_builder():
         for hero in selected_heroes:
             for playstyle in hero.playstyles:
                 hero_playstyles[playstyle] += 1
-        print(f"Your team is based around {max(hero_playstyles, key=hero_playstyles.get)}")
+        if any(hero_playstyles.values()):
+            highest_playstyle_count = max(hero_playstyles.values())
+            most_common_playstyles = [
+                playstyle
+                for playstyle, count in hero_playstyles.items()
+                if count == highest_playstyle_count
+            ]
+            if len(most_common_playstyles) == 1:
+                print(f"Your team is based around {most_common_playstyles[0]}.")
+            else:
+                print(f"Your team's most common playstyles are {', '.join(most_common_playstyles)}.")
 
         hero_counters = {}
         for hero in selected_heroes:
@@ -156,14 +166,13 @@ def run_builder():
         else:
             print("No ban suggestions available.")
 
-        team_members = {hero.name for hero in selected_heroes}
         reported_pairs = set()
         for hero in selected_heroes:
-            for partner_name in hero.synergies:
-                if partner_name in team_members and partner_name != hero.name:
-                    pair = tuple(sorted((hero.name, partner_name)))
+            for partner in selected_heroes:
+                if partner is not hero and has_synergy_with(hero, partner):
+                    pair = tuple(sorted((hero.name, partner.name)))
                     if pair not in reported_pairs:
-                        print(f"{hero.name} has synergy with {partner_name}")
+                        print(f"{hero.name} has synergy with {partner.name}")
                         reported_pairs.add(pair)
 
         if not reported_pairs:
