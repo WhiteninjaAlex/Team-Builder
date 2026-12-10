@@ -4,7 +4,7 @@
         "aliases": ["Warlock", "Adam", "Chadam", "Chad", "Magus", "The Magus"],
         "role": "Strategist",
         "playstyles": ["Poke"],
-        "counters": ["Docter Strannge", "Venom", "Black Panther", "Daredevil", "Spider-Man", "Black Cat", "Dpspool", "Blade", "Gorr The God Butcher"],
+        "counters": ["Doctor Strange", "Venom", "Black Panther", "Daredevil", "Spider-Man", "Black Cat", "Dpspool", "Blade", "Gorr The God Butcher"],
         "synergies": ["Ultron", "Mantis", "Luna Snow", "Storm"]
     },
     {
@@ -20,7 +20,7 @@
         "aliases": ["Thief", "Cat", "Felicia", "BC"],
         "role": "Duelist",
         "playstyles": ["Dive", "Brawl"],
-        "counters": ["The Thing", "Devil Dinosaur", "Peni Parker", "Rogue", "Angela", "Venom", "Thor", "Magneto", "Emma Frost", "Bruce Banner", "Docter Strange", "Groot", "Gorr The God Butcher", "Mister Fantastic", "Daredevil"],
+        "counters": ["The Thing", "Devil Dinosaur", "Peni Parker", "Rogue", "Angela", "Venom", "Thor", "Magneto", "Emma Frost", "Bruce Banner", "Doctor Strange", "Groot", "Gorr The God Butcher", "Mister Fantastic", "Daredevil"],
         "synergies": ["White Fox", "Black Panther", "Spider-Man"]
     },
     {
@@ -28,7 +28,7 @@
         "aliases": ["T'Challa", "BP", "Panther"],
         "role": "Duelist",
         "playstyles": ["Dive", "Brawl"],
-        "counters": ["Thing", "Peni Parker", "Angela", "Thor", "Rogue", "Venom", "Devil Dinosaur", "Groot", "Captain America", "Bruce Banner", "Magneto", "Tankpool", "The Hood", "Docter Strange", "Mister Fantastic", "Human Torch", "Daredevil"],
+        "counters": ["Thing", "Peni Parker", "Angela", "Thor", "Rogue", "Venom", "Devil Dinosaur", "Groot", "Captain America", "Bruce Banner", "Magneto", "Tankpool", "The Hood", "Doctor Strange", "Mister Fantastic", "Human Torch", "Daredevil"],
         "synergies": ["Black Cat", "Storm", "Peni Parker", "Magik"]
     },
     {
@@ -36,8 +36,8 @@
         "aliases": ["Widow", "Romanoff", "Natalia Romanoff", "BW"],
         "role": "Duelist",
         "playstyles": ["Poke", "Dive"],
-        "counters": ["Captain America", "Angela", "Magneto", "Docter Strange", "Black Panther", "Daredevil", "Black Cat", "Magik", "Iron Fist", "Invisible Woman", "Cloak and Dagger", "Nightcrawler", "White Fox", "Jeff The Land Shark", "Blade"],
-        "synergies": ["Hawkeye", "Pheonix", "Daredevil"]
+        "counters": ["Captain America", "Angela", "Magneto", "Doctor Strange", "Black Panther", "Daredevil", "Black Cat", "Magik", "Iron Fist", "Invisible Woman", "Cloak and Dagger", "Nightcrawler", "White Fox", "Jeff The Land Shark", "Blade"],
+        "synergies": ["Hawkeye", "Phoenix", "Daredevil"]
     },
     {
         "name": "Blade",
@@ -53,7 +53,7 @@
         "role": "Vanguard",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["Devil Dinosaur", "Peni Parker", "The Hood", "Tankpool", "Groot", "Rogue", "Star Lord", "Elsa Bloodstone"],
-        "synergies": ["Captain America", "Wolverine", "Docter Strange", "Iron Man", "Namor"]
+        "synergies": ["Captain America", "Wolverine", "Doctor Strange", "Iron Man", "Namor"]
     },
     {
         "name": "Captain America",
@@ -69,7 +69,7 @@
         "role": "Strategist",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["Bruce Banner", "Captain America", "Angela", "Doctor Strange", "Venom", "Black Panther", "Magik", "Blade", "Daredevil", "Black Cat", "Wolverine", "Gorr The God Butcher", "Spider-Man", "Nightcrawler"],
-        "synergies": ["Hawkeye", "The Hood", "Luna Snow", "Moon knight", "Psylocke"]
+        "synergies": ["Hawkeye", "The Hood", "Luna Snow", "Moon Knight", "Psylocke"]
     },
     {
         "name": "Cyclops",
@@ -77,14 +77,14 @@
         "role": "Duelist",
         "playstyles": ["Poke"],
         "counters": ["Black Widow", "Black Panther", "Storm", "Magneto", "Rocket Raccoon", "Cloak and Dagger", "Nightcrawler", "Mantis", "Jubilee"],
-        "synergies": ["Wolverine", "Pheonix", "Gambit"]
+        "synergies": ["Wolverine", "Phoenix", "Gambit"]
     },
     {
         "name": "Daredevil",
         "aliases": ["Matt Murdock","Lawyer", "DD", "Diddy", "P.Diddy"],
         "role": "Duelist",
         "playstyles": ["Dive", "Brawl"],
-        "counters": ["Peni Parker", "Devil Dinosaur", "Rogue", "The Thing", "Venom", "Groot", "Thor", "Captain America", "Bruce Banner", "Tankpool", "Angela", "Mister Fantastic", "Gorr The God Bucher"],
+        "counters": ["Peni Parker", "Devil Dinosaur", "Rogue", "The Thing", "Venom", "Groot", "Thor", "Captain America", "Bruce Banner", "Tankpool", "Angela", "Mister Fantastic", "Gorr The God Butcher"],
         "synergies": ["Punisher", "Iron Fist", "Black Widow"]
     },
     {
@@ -92,7 +92,7 @@
         "aliases": ["Dino", "T-Rex","Dinosaur"],
         "role": "Vanguard",
         "playstyles": ["Brawl"],
-        "counters": ["Squirrel Girl", "The Punisher", "Pheonix", "Moon Knight", "Wolverine", "Cyclops", "Hawkeye", "Elsa Bloodstone", "Iron Man", "Hela", "Storm", "Scarlet Witch", "Black Widow", "Human Torch",
+        "counters": ["Squirrel Girl", "The Punisher", "Phoenix", "Moon Knight", "Wolverine", "Cyclops", "Hawkeye", "Elsa Bloodstone", "Iron Man", "Hela", "Storm", "Scarlet Witch", "Black Widow", "Human Torch",
         "Namor", "Winter Soldier", "Ultron", "Jubilee", "Mantis", "Luna Snow", "Adam Warlock", "Rocket Raccoon", "Gambit", "Invisible Woman"],
         "synergies": ["Elsa Bloodstone", "Jeff The Land Shark", "The Punisher"]
     },
@@ -140,7 +140,7 @@
         "name": "Elsa Bloodstone",
         "aliases": ["Bloodstone", "Elsa", "Else"],
         "role": "Duelist",
-        "playstyles": ["Poke, Brawl"],
+        "playstyles": ["Poke", "Brawl"],
         "counters": ["Nightcrawler", "Squirrel Girl", "Moon Knight", "Black Widow", "Jeff The Land Shark", "Invisible Woman", "Rocket Raccoon", "Cloak and Dagger", "Loki", "Mantis", "Jubilee", "Gambit", "White Fox"],
         "synergies": ["Moon Knight", "Winter Soldier", "Devil Dinosaur", "Tankpool", "Stratpool", "Dpspool"]
     },
@@ -150,7 +150,7 @@
         "role": "Vanguard",
         "playstyles": ["Poke", "Brawl"],
         "counters": ["Devil Dinosaur", "Wolverine", "Rocket Raccoon", "Invisible Woman", "Jeff The Land Shark"],
-        "synergies": ["Magneto", "PsyLocke", "Luna Snow", "Mantis"]
+        "synergies": ["Magneto", "Psylocke", "Luna Snow", "Mantis"]
     },
     {
         "name": "Gambit",
@@ -182,7 +182,7 @@
         "role": "Duelist",
         "playstyles": ["Poke"],
         "counters": ["Magneto", "Captain America", "Black Panther", "Black Cat", "Black Widow", "Daredevil", "Spider-Man", "Invisible Woman", "Mantis", "Rocket Raccoon", "Cloak and Dagger", "Adam Warlock", "Jeff The Land Shark"],
-        "synergies": ["Cloak and Dagger", "PsyLocke", "Black Widow"]
+        "synergies": ["Cloak and Dagger", "Psylocke", "Black Widow"]
     },
     {
         "name": "Hela",
@@ -190,7 +190,7 @@
         "role": "Duelist",
         "playstyles": ["Poke"],
         "counters": ["Magneto", "Captain America", "Black Panther", "Daredevil", "Black Cat", "Black Widow", "Invisible Woman", "Mantis", "Cloak and Dagger", "Luna Snow"],
-        "synergies": ["Loki", "Venom", "Namor", "Thor", "Pheonix", "Tankpool", "Stratpool", "Dpspool", "Gorr The God Butcher"]
+        "synergies": ["Loki", "Venom", "Namor", "Thor", "Phoenix", "Tankpool", "Stratpool", "Dpspool", "Gorr The God Butcher"]
     },
     {
         "name": "Human Torch",
@@ -206,7 +206,7 @@
         "role": "Strategist",
         "playstyles": ["Poke", "Brawl"],
         "counters": ["Captain America", "Venom", "Bruce Banner", "Daredevil", "Black Panther", "Black Cat", "Spider-Man", "Magik", "Dpspool", "Human Torch", "Blade", "Rocket Raccoon"],
-        "synergies": ["Docter Strange", "Human Torch", "Mister Fantastic", "The Thing"]
+        "synergies": ["Doctor Strange", "Human Torch", "Mister Fantastic", "The Thing"]
     },
     {
         "name": "Iron Fist",
@@ -262,15 +262,15 @@
         "aliases": ["Magick", "Magic", "Illyana", "Illyana Rasputina"],
         "role": "Duelist",
         "playstyles": ["Dive", "Brawl"],
-        "counters": ["Peni Parker", "The Thing", "Rogue", "Thor", "Human Torch", "Mister Fantastic", "Gorr The God Bucher"],
-        "synergies": ["Black Panther", "Docter Strange", "The Hood", "Nightcrawler"]
+        "counters": ["Peni Parker", "The Thing", "Rogue", "Thor", "Human Torch", "Mister Fantastic", "Gorr The God Butcher"],
+        "synergies": ["Black Panther", "Doctor Strange", "The Hood", "Nightcrawler"]
     },
     {
         "name": "Magneto",
         "aliases": ["Mags", "Mag", "Fear", "Toes", "Magnet Toes", "Magnetic Toes", "Magnus", "Eric", "Max", "Eisenhardt", "Max Eisenhardt", "Eric Lensher", "Eric Magnus", "Peace", "Professor M", "M"],
         "role": "Vanguard",
         "playstyles": ["Poke", "Brawl"],
-        "counters": ["Emma Frost", "The Thing", "Devil Dinosaur", "Docter Strange", "The Hood", "Angela", "Groot", "Wolverine", "Iron Fist", "Nightcrawler", "Rocket Raccoon"],
+        "counters": ["Emma Frost", "The Thing", "Devil Dinosaur", "Doctor Strange", "The Hood", "Angela", "Groot", "Wolverine", "Iron Fist", "Nightcrawler", "Rocket Raccoon"],
         "synergies": ["Scarlet Witch", "Emma Frost", "Gambit", "Rogue"]
     },
     {
