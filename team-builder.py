@@ -1,5 +1,12 @@
 import json
 
+from relationship_scoring import (
+    counter_scores_for_team,
+    synergy_score_for_team,
+    synergy_weight,
+)
+
+
 def normalize_name(name):
     return " ".join(name.casefold().split())
 
@@ -81,20 +88,11 @@ def has_synergy_with(hero, other):
 def run_builder():
     builder_choice = selector()
     if builder_choice == "hero":
-        print("You have chosen to build a hero-based comp.")
-
-        while True:
-            try:
-                heroes_number = int(get_input("How many heroes would you like to include in your comp?\n"))
-                if 1 <= heroes_number <= 6:
-                    break
-                print("Please enter a number between 1 and 6.")
-            except ValueError:
-                print("Please enter a whole number.")
+        print("You have chosen to build a hero-based comp")
 
         selected_heroes = []
         selected_hero_names = set()
-        for i in range(heroes_number):
+        for i in range(6):
             while True:
                 hero = lookup_hero(f"Please enter the name of hero {i + 1}:\n")
                 if hero.name in selected_hero_names:
@@ -133,15 +131,10 @@ def run_builder():
             else:
                 print(f"Your team's most common playstyles are {', '.join(most_common_playstyles)}.")
 
-        hero_counters = {}
-        for hero in selected_heroes:
-            for counter in hero.counters:
-                counter_hero = heroes_by_name.get(normalize_name(counter))
-                counter_name = counter_hero.name if counter_hero else counter
-                if counter_name in hero_counters:
-                    hero_counters[counter_name] += 1
-                else:
-                    hero_counters[counter_name] = 1
+        counter_scores = counter_scores_for_team(
+            [hero.name for hero in selected_heroes]
+        )
+
         def counter_synergy_score(counter_name):
             counter_hero = heroes_by_name.get(normalize_name(counter_name))
             if counter_hero is None:
@@ -152,7 +145,7 @@ def run_builder():
             )
 
         ranked_counters = sorted(
-            hero_counters.items(),
+            counter_scores.items(),
             key=lambda item: (
                 -item[1],
                 counter_synergy_score(item[0]),
@@ -161,8 +154,8 @@ def run_builder():
         )
         print("Ban suggestions:")
         if ranked_counters:
-            for counter, _ in ranked_counters[:6]:
-                print(f"- {counter}")
+            for counter, score in ranked_counters[:6]:
+                print(f"- {counter} (weighted score: {score:.1f})")
         else:
             print("No ban suggestions available.")
 
@@ -172,11 +165,34 @@ def run_builder():
                 if partner is not hero and has_synergy_with(hero, partner):
                     pair = tuple(sorted((hero.name, partner.name)))
                     if pair not in reported_pairs:
-                        print(f"{hero.name} has synergy with {partner.name}")
+                        weight = synergy_weight(hero.name, partner.name)
+                        if weight is None:
+                            print(
+                                f"{hero.name} has synergy with {partner.name} "
+                                "(win-rate data unavailable)"
+                            )
+                        else:
+                            print(
+                                f"{hero.name} has synergy with {partner.name} "
+                                f"({weight['teamup']} team-up: {weight['win_rate']:.1f}% "
+                                f"over {weight['matches']:,} matches; "
+                                f"weighted lift {weight['weighted_lift_pp']:+.1f} pp)"
+                            )
                         reported_pairs.add(pair)
 
         if not reported_pairs:
             print("No synergies found among the selected heroes.")
+        else:
+            team_score, weighted_pairs = synergy_score_for_team(
+                [hero.name for hero in selected_heroes]
+            )
+            if weighted_pairs:
+                print(
+                    f"Team synergy score: {team_score:+.1f} weighted pp "
+                    f"across {weighted_pairs} data-backed pair(s)."
+                )
+            else:
+                print("No team-up win-rate data available for these pairs.")
 
     else:
         print("The player-based team builder is a work in progress.")
