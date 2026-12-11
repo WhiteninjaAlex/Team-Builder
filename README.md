@@ -22,6 +22,10 @@
 
 # How to use
 
+If someone has given you a prebuilt executable, you can run it without
+installing Python. To run the project from source or build an executable
+yourself, follow the steps below.
+
 ## 1. Install Python
 
 Install Python 3.8 or newer from [python.org](https://www.python.org/downloads/).
@@ -92,6 +96,22 @@ may contain personal roster information.
 The program prints one available six-player lineup for each of Brawl, Dive, and
 Poke. If the roster cannot form a valid lineup for a style, it will say so.
 
+## Optional: build a standalone executable
+
+The project includes `Team-Builder.spec` for PyInstaller. Build on the same
+operating system you plan to use the executable on. For a Windows `.exe`, run
+these commands in the project folder on Windows:
+
+```text
+py -m pip install pyinstaller
+py -m PyInstaller --clean --noconfirm Team-Builder.spec
+```
+
+The executable will be created at `dist/TeamBuilder.exe`. Python and PyInstaller
+are needed on the build computer only; people running the executable do not
+need Python installed. For macOS or Linux, run the same build commands on that
+operating system; those builds will not be Windows `.exe` files.
+
 ---
 
 # Detailed feature list
@@ -154,12 +174,18 @@ Poke. If the roster cannot form a valid lineup for a style, it will say so.
 ## Project files and customization
 
 - `team-builder.py` contains the command-line interface and roster workflow.
+- `app_paths.py` resolves bundled resources and the persistent roster location.
 - `player_team_optimizer.py` contains the player lineup optimizer.
+- `Team-Builder.spec` tells PyInstaller to bundle the required JSON data files
+  and keep the program in console mode.
 - `relationship_scoring.py` contains counter and synergy weighting. Adjust
   `COUNTER_MIN_DIFFERENCE_PP` or `CONFIDENCE_PRIOR_MATCHES` to change the
   counter cutoff or the effect of sample size.
 - `relationship_weights.json` contains the matchup, team-up, and hero win-rate
   snapshots and their source notes.
 - `player_rosters.json` is created locally on first use and is git-ignored.
+  Source runs keep it beside the project. Packaged Windows builds store it in
+  `%LOCALAPPDATA%\Team-Builder`; packaged macOS and Linux builds use their
+  standard per-user application data directories.
 - Run the automated tests from the project folder with
   `python -m unittest discover`.

@@ -1,12 +1,12 @@
 import json
 from itertools import combinations
-from pathlib import Path
 
+from app_paths import resource_path
 
 COUNTER_MIN_DIFFERENCE_PP = 4.0
 CONFIDENCE_PRIOR_MATCHES = 1000
 
-with Path(__file__).with_name("relationship_weights.json").open(encoding="utf-8") as data_file:
+with resource_path("relationship_weights.json").open(encoding="utf-8") as data_file:
     relationship_weights = json.load(data_file)
 
 counter_matchups = relationship_weights["matchups"]

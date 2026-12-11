@@ -1,6 +1,6 @@
 import json
-from pathlib import Path
 
+from app_paths import player_roster_path, resource_path
 from player_team_optimizer import (
     CONFIDENCE_SPREAD_PP,
     ROSTER_ROLE_GROUPS,
@@ -14,7 +14,7 @@ from relationship_scoring import (
     synergy_weight,
 )
 
-PLAYER_ROSTER_FILE = Path(__file__).with_name("player_rosters.json")
+PLAYER_ROSTER_FILE = player_roster_path()
 PLAYSTYLES = ("Brawl", "Dive", "Poke")
 MAX_PLAYERS = 12
 
@@ -52,7 +52,7 @@ class Hero_builder:
         self.counters = counters
         self.synergies = synergies
 
-with open("hero_data.json", "r") as f:
+with resource_path("hero_data.json").open(encoding="utf-8") as f:
     hero_data = json.load(f)
     heroes_by_name = {}
     for entry in hero_data:
@@ -239,6 +239,7 @@ def load_player_rosters():
 
 def save_player_rosters(players):
     validated_players = validate_player_rosters(players)
+    PLAYER_ROSTER_FILE.parent.mkdir(parents=True, exist_ok=True)
     with PLAYER_ROSTER_FILE.open("w", encoding="utf-8") as roster_file:
         json.dump({"players": validated_players}, roster_file, indent=2)
         roster_file.write("\n")
