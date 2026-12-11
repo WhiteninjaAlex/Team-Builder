@@ -132,9 +132,9 @@
         "name": "Dracula",
         "aliases": ["Vlad Dracula Tepes", "Count Dracula", "Vlad Dracula", "Vlad", "Vampire", "Vampyre", "Vlad The Impaler", "Lord Of Vampires"],
         "role": "Vanguard",
-        "playstyles": [],
-        "counters": [],
-        "synergies": []
+        "playstyles": ["Brawl"],
+        "counters": ["Wolverine"],
+        "synergies": ["Doctor Strange", "Wolverine"]
     },
     {
         "name": "Elsa Bloodstone",
@@ -307,7 +307,7 @@
     },
     {
         "name": "Nightcrawler",
-        "aliases": ["Kurt", "Kurt Wagner", "Crawller", "Crawler", "Nightcrawller", "Wagner", "German", "The Amazing Nightcrawler", "Uncanny Spider-Man"],
+        "aliases": ["Kurt", "Kurt Wagner", "Crawller", "Crawler", "Nightcrawller", "Wagner", "German", "The Amazing Nightcrawler", "Uncanny Spider-Man", "Night"],
         "role": "Strategist",
         "playstyles": ["Dive", "Brawl"],
         "counters": ["Captain America", "Bruce Banner", "Venom", "Rogue", "Angela", "Groot", "Doctor Strange", "Thor", "Mister Fantastic", "Moon Knight", "Spider-Man"],
