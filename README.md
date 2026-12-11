@@ -1,70 +1,165 @@
-# Done:
-- Add a selector for building a comp based on heroes or players
-- Load hero data from JSON and let the user select exactly six heroes for a comp
-- Track each hero's role, playstyles, counters, and synergies
-- Show role counts, the most common playstyle, and the full team once
-- Show the top six matchup-weighted ban suggestions, preferring fewer team synergies and then alphabetical order for ties
-- Identify synergies between heroes in the selected comp
-- Identify counters
-- Added an alt-name dictionary
+# To do
 
+- Add strategy suggestions based on team synergies and counters.
+- Distinguish hard counters from soft counters.
+- Distinguish heroes' primary playstyles from playstyles they can also support.
+- Improve command-line prompts and error messages.
+- Refresh hero and statistics data for future seasons and balance patches.
 
-# To Do:
-- Implement strategy suggestions based on synergies and counters
-- Add how-to-use instructions
-- Try to improve user experience
+---
 
-The existing counter lists in `hero_data.json` are based on CounterWatch; weighted
-ban suggestions use the matchup data described below.
-Hero affinity is based on Team-ups
+# Simple feature list
 
-Currently, synergies are only based on team-ups, but will work on adding other types of synergies
-Will work on differentiating between hard-counters and soft-counters
-Also differentiating between main-playstyle and playstyles these heroes work with very well
+- Choose a **hero-based** builder or a **player-based** builder.
+- The hero builder analyzes six heroes and suggests counters, bans, and
+  team-up synergies.
+- The player builder saves a pool of 6–12 players and creates Brawl, Dive, and
+  Poke lineups from their hero rosters.
+- The player builder uses each player's 1–10 confidence rating along with
+  Season 11 Grandmaster+ hero win rates.
+- Team-up information is displayed separately; the displayed selection score
+  is not a prediction of the team's actual win rate.
 
-`hero_data.json` reflects Season 11; see Relationship weights for the stats scopes.
-hero_data.json needs to be updated every balance patch
+# How to use
 
-# Player-based builder
+## 1. Install Python
 
-The player builder stores a local candidate pool in `player_rosters.json` the
-first time it is used. It accepts 6-12 players with no cap on roster size; enter
-heroes one at a time and type `DONE` when finished adding a player's roster.
-Besides individual heroes, you can enter `ALL DPS`, `ALL SUPP`, or `ALL TANK` to
-include every current Duelist, Strategist, or Vanguard for that player.
-Role-name forms such as `ALL DUELISTS`, `ALL SUPPORT`, and `ALL VANGUARDS` are
-accepted too. Each roster entry gets a confidence rating from 1 to 10. A role
-group's rating applies to its heroes unless an individual hero entry overrides
-it. Confidence adjusts a hero's ranking score by 1 percentage point per scale
-step: 1/10 is -4.5 pp and 10/10 is +4.5 pp relative to the published hero rate.
-Older saved entries without a rating have no confidence adjustment. When a
-saved roster exists, choose `reuse`, `modify`, or `replace`. You can also edit
-the JSON file directly or delete it to create a fresh roster. The file is
-git-ignored because it may contain player names and personal rosters.
+Install Python 3.8 or newer from [python.org](https://www.python.org/downloads/).
+This project uses only Python's built-in modules, so there is no `pip install`
+step.
 
-For each of Brawl, Dive, and Poke, the builder chooses six distinct players and
-six distinct eligible heroes. It maximizes the sum of confidence-adjusted
-Season 11 Grandmaster+ hero win rates while meeting one of these
-Vanguard/Duelist/Strategist layouts:
-2-2-2, 1-3-2, or 3-1-2. The 2-2-2 layout is preferred when scores tie. Heroes
-without reported data (currently including Dracula) use a neutral 50% base
-before the confidence adjustment and are labeled as missing in the output.
+## 2. Open the project folder
 
-The displayed average is an average of adjusted individual selection scores,
-not a prediction of the team's win rate. Available team-up statistics are
-reported separately and do not affect the optimizer's ranking.
+Download and unzip the project, or clone the repository. Open a terminal in the
+`Team-Builder` folder—the folder containing `team-builder.py`,
+`hero_data.json`, and `relationship_weights.json`.
 
-# Relationship weights
+On Windows, you can open that folder in File Explorer, click the address bar,
+type `cmd`, and press Enter. On macOS or Linux, open Terminal and navigate to
+the folder with `cd` (for example, `cd ~/Downloads/Team-Builder`).
 
-`relationship_scoring.py` contains the optional counter and synergy scoring. Adjust
-`COUNTER_MIN_DIFFERENCE_PP` or `CONFIDENCE_PRIOR_MATCHES` there to change the
-counter cutoff or how strongly sample size affects the score. The source values
-are kept separately in `relationship_weights.json`. Team synergy totals sum the
-confidence-adjusted team-up win-rate lifts for the selected, data-backed pairs.
+## 3. Start the program
 
-The matchup pages currently report a daily aggregate across Diamond, Grandmaster,
-Celestial, Eternity, and One Above All; they do not provide a Season 11 GM+ filter.
-The team-up win rates in the data file are filtered to Season 11 and Grandmaster+.
-Dracula's team-ups were added in Season 11.5, so they have no Season 11 weights.
-To remove this scoring feature, remove its import and calls in `team-builder.py`,
-then remove `relationship_scoring.py` and `relationship_weights.json`.
+Run the command for your system:
+
+**Windows**
+
+```text
+py team-builder.py
+```
+
+**macOS or Linux**
+
+```text
+python3 team-builder.py
+```
+
+If `py` or `python3` is not recognized, check that Python is installed. On
+Windows, `python team-builder.py` may work instead.
+
+## 4. Choose a builder
+
+At the first prompt, type `hero` or `player` and press Enter. You can type
+`exit` at a prompt to quit. After a build, answer `y` to build again or `n` to
+quit.
+
+### Hero builder
+
+Enter six different hero names, confirming each match when asked. The program
+then prints the team's roles and playstyle, the full team, ban suggestions,
+and any recognized team-up synergies.
+
+### Player builder
+
+On first use, enter how many candidate players you have (6–12), then enter a
+name for each player. For each person:
+
+1. Enter a hero name and confirm it, or use a role shortcut:
+   - `ALL DPS` / `ALL DUELISTS`
+   - `ALL SUPP` / `ALL SUPPORT`
+   - `ALL TANK` / `ALL VANGUARDS`
+2. Enter that roster entry's confidence from 1 to 10. A role shortcut uses one
+   confidence rating for its whole role; adding an individual hero lets you
+   give that hero a different rating.
+3. Keep entering entries, then type `DONE` to finish that player's roster.
+
+The program creates `player_rosters.json` automatically. On later runs, choose
+`reuse`, `modify`, or `replace` when asked about the saved roster. The modify
+option lets you update players and add more; edit the JSON file directly if you
+need to remove players or entries. This file is excluded from Git because it
+may contain personal roster information.
+
+The program prints one available six-player lineup for each of Brawl, Dive, and
+Poke. If the roster cannot form a valid lineup for a style, it will say so.
+
+---
+
+# Detailed feature list
+
+## Hero-based builder
+
+- Loads canonical hero names, aliases, roles, playstyles, counters, and
+  synergies from `hero_data.json`.
+- Requires six distinct heroes and shows the role counts and most common
+  playstyle(s).
+- Lists the selected team once, then gives up to six weighted ban suggestions.
+- Lists team-up synergies and available win-rate information for those pairs.
+- Ban scores combine matchup differences above the 4 percentage-point cutoff
+  with sample-size confidence. Ties prefer counters with fewer listed team
+  synergies, then sort alphabetically.
+
+## Player-based builder
+
+- Saves 6–12 candidate players locally. Rosters have no fixed size; enter
+  entries until `DONE`.
+- Accepts individual heroes and role-wide shortcuts. Role shortcuts expand to
+  all heroes of that role in the current `hero_data.json`.
+- Collects a 1–10 confidence rating for every newly entered roster entry.
+  Confidence 1 adjusts a hero's score by -4.5 percentage points; confidence 10
+  adjusts it by +4.5 points. Each step changes the score by one point.
+- A role-group rating applies to all heroes in that group. An individually
+  entered hero's rating overrides the group rating for that hero.
+- Older saved roster entries without a confidence rating receive no confidence
+  adjustment until they are edited.
+- Builds separate Brawl, Dive, and Poke lineups with six distinct players and
+  six distinct heroes. Each lineup includes at least two Strategists and uses
+  one of these Vanguard/Duelist/Strategist layouts: 2-2-2, 1-3-2, or 3-1-2.
+  The 2-2-2 layout wins ties.
+- Maximizes the total of each selected hero's Season 11 Grandmaster+ win rate
+  plus that player's confidence adjustment. A missing hero win rate uses a
+  neutral 50% base before confidence is applied.
+- Shows the data rate, confidence rating and adjustment, selection score, and
+  any available team-up data. Team-up data does not affect this optimizer.
+  Selection scores and averages are not estimates of actual team win rate.
+
+## Data sources and limitations
+
+- Hero names, aliases, roles, playstyles, counter lists, and synergies are in
+  `hero_data.json`. The hero roster reflects Season 11 and needs maintenance
+  after balance changes.
+- Hero win rates and team-up win rates in `relationship_weights.json` use the
+  Season 11 Grandmaster+ competitive filters. Hero win rates exclude mirror
+  matches. These are stored snapshots, not live data.
+- The matchup pages used for counter data report a daily aggregate across
+  Diamond, Grandmaster, Celestial, Eternity, and One Above All. They do not
+  provide a strict Season 11 GM+ filter, so counter data has a different scope
+  from the win-rate and team-up data.
+- Dracula's Season 11 hero win rate has no matches, so the player builder uses
+  a neutral 50% base. Dracula's team-ups were introduced in Season 11.5 and
+  therefore have no Season 11 team-up statistics.
+- Team-up scores are based on sample-size-adjusted win-rate lifts for available
+  pairs. They are reported as supporting information, not treated as a
+  prediction of the full team's performance.
+
+## Project files and customization
+
+- `team-builder.py` contains the command-line interface and roster workflow.
+- `player_team_optimizer.py` contains the player lineup optimizer.
+- `relationship_scoring.py` contains counter and synergy weighting. Adjust
+  `COUNTER_MIN_DIFFERENCE_PP` or `CONFIDENCE_PRIOR_MATCHES` to change the
+  counter cutoff or the effect of sample size.
+- `relationship_weights.json` contains the matchup, team-up, and hero win-rate
+  snapshots and their source notes.
+- `player_rosters.json` is created locally on first use and is git-ignored.
+- Run the automated tests from the project folder with
+  `python -m unittest discover`.
