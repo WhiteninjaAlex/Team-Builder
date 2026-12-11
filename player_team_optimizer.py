@@ -3,7 +3,7 @@ from math import inf
 
 
 TEAM_SIZE = 6
-ROLE_LAYOUTS = ((2, 2, 2), (1, 3, 2), (3, 1, 2))
+ROLE_LAYOUTS = ((2, 2, 2), (2, 1, 3), (1, 3, 2), (3, 1, 2))
 ROLE_NAMES = ("Vanguard", "Duelist", "Strategist")
 MISSING_HERO_WIN_RATE = 50.0
 CONFIDENCE_SPREAD_PP = 9.0
@@ -242,10 +242,16 @@ def recommend_team(players, hero_catalog, hero_win_rates, playstyle):
     if not recommendations:
         return None
 
-    return max(
-        recommendations,
-        key=lambda team: (
-            team["ranking_rate_sum"],
-            team["layout"] == ROLE_LAYOUTS[0],
-        ),
+    best_ranking_rate = max(
+        team["ranking_rate_sum"]
+        for team in recommendations
+    )
+    tied_teams = [
+        team
+        for team in recommendations
+        if abs(team["ranking_rate_sum"] - best_ranking_rate) < 1e-9
+    ]
+    return min(
+        tied_teams,
+        key=lambda team: ROLE_LAYOUTS.index(team["layout"]),
     )

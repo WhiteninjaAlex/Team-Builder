@@ -143,8 +143,11 @@ operating system; those builds will not be Windows `.exe` files.
   adjustment until they are edited.
 - Builds separate Brawl, Dive, and Poke lineups with six distinct players and
   six distinct heroes. Each lineup includes at least two Strategists and uses
-  one of these Vanguard/Duelist/Strategist layouts: 2-2-2, 1-3-2, or 3-1-2.
-  The 2-2-2 layout wins ties.
+  one of these Vanguard/Duelist/Strategist layouts: 2-2-2, 2-1-3, 1-3-2, or
+  3-1-2. The 2-2-2 layout wins ties.
+- If the Brawl, Dive, and Poke 2-2-2 lineups use the same six players, the
+  program shows them together as one shared 2-2-2 team and lists each style's
+  hero assignments. If the player sets differ, the styles remain separate.
 - Maximizes the total of each selected hero's Season 11 Grandmaster+ win rate
   plus that player's confidence adjustment. A missing hero win rate uses a
   neutral 50% base before confidence is applied.

@@ -381,6 +381,7 @@ def build_player_teams():
     }
     hero_win_rates = relationship_weights.get("hero_win_rates", {})
 
+    teams = {}
     for playstyle in PLAYSTYLES:
         team = recommend_team(players, hero_catalog, hero_win_rates, playstyle)
         if team is None:
@@ -389,13 +390,39 @@ def build_player_teams():
                 "from these rosters."
             )
             continue
+        teams[playstyle] = team
 
+    shared_222_players = None
+    if len(teams) == len(PLAYSTYLES):
+        teams_in_222 = all(team["layout"] == (2, 2, 2) for team in teams.values())
+        player_sets = [
+            frozenset(pick["player"] for pick in team["picks"])
+            for team in teams.values()
+        ]
+        if teams_in_222 and len(set(player_sets)) == 1:
+            shared_222_players = player_sets[0]
+
+    if shared_222_players is not None:
+        print(
+            "\nShared 2-2-2 Brawl/Poke/Dive team "
+            "(the same six players for all three playstyles):"
+        )
+        for player_name in sorted(shared_222_players, key=str.casefold):
+            print(f"- {player_name}")
+
+    for playstyle in PLAYSTYLES:
+        team = teams.get(playstyle)
+        if team is None:
+            continue
         known_rates = sum(pick["win_rate"] is not None for pick in team["picks"])
         rated_picks = sum(pick["confidence"] is not None for pick in team["picks"])
-        print(
-            f"\n{playstyle} team (Vanguard/Duelist/Strategist "
-            f"{team['layout'][0]}-{team['layout'][1]}-{team['layout'][2]}):"
-        )
+        if shared_222_players is not None:
+            print(f"\n{playstyle} 2-2-2 assignment:")
+        else:
+            print(
+                f"\n{playstyle} team (Vanguard/Duelist/Strategist "
+                f"{team['layout'][0]}-{team['layout'][1]}-{team['layout'][2]}):"
+            )
         print(
             f"Average adjusted selection score: "
             f"{team['average_ranking_rate']:.2f}% "

@@ -4,6 +4,37 @@ from player_team_optimizer import canonical_role_group, recommend_team
 
 
 class PlayerTeamOptimizerTests(unittest.TestCase):
+    def test_accepts_2_1_3_role_layout(self):
+        roles = {
+            "V1": "Vanguard",
+            "V2": "Vanguard",
+            "D1": "Duelist",
+            "S1": "Strategist",
+            "S2": "Strategist",
+            "S3": "Strategist",
+        }
+        catalog = {
+            name: {"role": role, "playstyles": ["Brawl"]}
+            for name, role in roles.items()
+        }
+        players = [
+            {"name": f"Player {index}", "heroes": [hero]}
+            for index, hero in enumerate(roles, start=1)
+        ]
+        rates = {
+            hero: {"win_rate": 60.0, "matches": 500}
+            for hero in roles
+        }
+
+        team = recommend_team(players, catalog, rates, "Brawl")
+
+        self.assertIsNotNone(team)
+        self.assertEqual(team["layout"], (2, 1, 3))
+        self.assertEqual(
+            [team["layout"][0], team["layout"][1], team["layout"][2]],
+            [2, 1, 3],
+        )
+
     def test_selects_distinct_players_and_heroes_for_best_role_layout(self):
         roles = {
             "V1": "Vanguard",
