@@ -131,6 +131,8 @@ def run_builder():
             else:
                 print(f"Your team's most common playstyles are {', '.join(most_common_playstyles)}.")
 
+        print(f"Your team: {', '.join(hero.name for hero in selected_heroes)}")
+
         counter_scores = counter_scores_for_team(
             [hero.name for hero in selected_heroes]
         )

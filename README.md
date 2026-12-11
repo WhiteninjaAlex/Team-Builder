@@ -2,7 +2,7 @@
 - Add a selector for building a comp based on heroes or players
 - Load hero data from JSON and let the user select exactly six heroes for a comp
 - Track each hero's role, playstyles, counters, and synergies
-- Show role counts, the most common playstyle, and counter frequencies
+- Show role counts, the most common playstyle, and the full team once
 - Show the top six matchup-weighted ban suggestions, preferring fewer team synergies and then alphabetical order for ties
 - Identify synergies between heroes in the selected comp
 - Identify counters
