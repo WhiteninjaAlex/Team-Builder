@@ -26,7 +26,13 @@ class PlayerTeamOptimizerTests(unittest.TestCase):
             for hero in roles
         }
 
-        team = recommend_team(players, catalog, rates, "Brawl")
+        team = recommend_team(
+            players,
+            catalog,
+            rates,
+            "Brawl",
+            allow_alternate_layouts=True,
+        )
 
         self.assertIsNotNone(team)
         self.assertEqual(team["layout"], (2, 1, 3))
@@ -65,7 +71,13 @@ class PlayerTeamOptimizerTests(unittest.TestCase):
             "S2": {"win_rate": 60.0, "matches": 100},
         }
 
-        team = recommend_team(players, catalog, rates, "Brawl")
+        team = recommend_team(
+            players,
+            catalog,
+            rates,
+            "Brawl",
+            allow_alternate_layouts=True,
+        )
 
         self.assertIsNotNone(team)
         self.assertEqual(team["layout"], (2, 2, 2))
@@ -97,7 +109,13 @@ class PlayerTeamOptimizerTests(unittest.TestCase):
             if hero != "S2"
         }
 
-        team = recommend_team(players, catalog, rates, "Brawl")
+        team = recommend_team(
+            players,
+            catalog,
+            rates,
+            "Brawl",
+            allow_alternate_layouts=True,
+        )
 
         self.assertIsNotNone(team)
         self.assertEqual(team["layout"], (1, 3, 2))
@@ -138,6 +156,30 @@ class PlayerTeamOptimizerTests(unittest.TestCase):
 
         self.assertIsNotNone(team)
         self.assertEqual(team["layout"], (2, 2, 2))
+
+    def test_only_uses_2_2_2_by_default(self):
+        roles = {
+            "V1": "Vanguard",
+            "D1": "Duelist",
+            "D2": "Duelist",
+            "D3": "Duelist",
+            "S1": "Strategist",
+            "S2": "Strategist",
+        }
+        catalog = {
+            name: {"role": role, "playstyles": ["Brawl"]}
+            for name, role in roles.items()
+        }
+        players = [
+            {"name": f"Player {index}", "heroes": [hero]}
+            for index, hero in enumerate(roles, start=1)
+        ]
+        rates = {
+            hero: {"win_rate": 60.0, "matches": 500}
+            for hero in roles
+        }
+
+        self.assertIsNone(recommend_team(players, catalog, rates, "Brawl"))
 
     def test_excludes_heroes_that_do_not_support_requested_playstyle(self):
         roles = {

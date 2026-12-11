@@ -93,8 +93,11 @@ option lets you update players and add more; edit the JSON file directly if you
 need to remove players or entries. This file is excluded from Git because it
 may contain personal roster information.
 
+Choose whether to use the default 2-2-2 role layout or allow alternate layouts.
 The program prints one available six-player lineup for each of Brawl, Dive, and
 Poke. If the roster cannot form a valid lineup for a style, it will say so.
+At each prompt, type `undo` to return to the previous input step or `exit` to
+quit. Each new player-name prompt lists the players already entered.
 
 ## Optional: build a standalone executable
 
@@ -142,9 +145,8 @@ operating system; those builds will not be Windows `.exe` files.
 - Older saved roster entries without a confidence rating receive no confidence
   adjustment until they are edited.
 - Builds separate Brawl, Dive, and Poke lineups with six distinct players and
-  six distinct heroes. Each lineup includes at least two Strategists and uses
-  one of these Vanguard/Duelist/Strategist layouts: 2-2-2, 2-1-3, 1-3-2, or
-  3-1-2. The 2-2-2 layout wins ties.
+  six distinct heroes. The default layout is 2-2-2. Players can opt in to
+  alternate Vanguard/Duelist/Strategist layouts: 2-1-3, 1-3-2, or 3-1-2.
 - If the Brawl, Dive, and Poke 2-2-2 lineups use the same six players, the
   program shows them together as one shared 2-2-2 team and lists each style's
   hero assignments. If the player sets differ, the styles remain separate.

@@ -226,10 +226,17 @@ def _best_team_for_layout(players, hero_catalog, hero_win_rates, playstyle, layo
     }
 
 
-def recommend_team(players, hero_catalog, hero_win_rates, playstyle):
+def recommend_team(
+    players,
+    hero_catalog,
+    hero_win_rates,
+    playstyle,
+    allow_alternate_layouts=False,
+):
+    layouts = ROLE_LAYOUTS if allow_alternate_layouts else ((2, 2, 2),)
     recommendations = [
         team
-        for layout in ROLE_LAYOUTS
+        for layout in layouts
         if (team := _best_team_for_layout(
             players,
             hero_catalog,
@@ -253,5 +260,5 @@ def recommend_team(players, hero_catalog, hero_win_rates, playstyle):
     ]
     return min(
         tied_teams,
-        key=lambda team: ROLE_LAYOUTS.index(team["layout"]),
+        key=lambda team: layouts.index(team["layout"]),
     )

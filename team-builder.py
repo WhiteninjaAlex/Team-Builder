@@ -18,6 +18,9 @@ PLAYER_ROSTER_FILE = player_roster_path()
 PLAYSTYLES = ("Brawl", "Dive", "Poke")
 MAX_PLAYERS = 12
 
+_INPUT_HISTORY = []
+_INPUT_HISTORY_INDEX = 0
+
 
 def normalize_name(name):
     return " ".join(name.casefold().split())
@@ -27,8 +30,42 @@ class ExitRequested(Exception):
     pass
 
 
+class UndoRequested(Exception):
+    pass
+
+
+def reset_input_history():
+    global _INPUT_HISTORY, _INPUT_HISTORY_INDEX
+    _INPUT_HISTORY = []
+    _INPUT_HISTORY_INDEX = 0
+
+
 def get_input(prompt=""):
-    value = input(prompt)
+    global _INPUT_HISTORY_INDEX
+    while True:
+        if (
+            _INPUT_HISTORY_INDEX < len(_INPUT_HISTORY)
+            and _INPUT_HISTORY[_INPUT_HISTORY_INDEX][0] == prompt
+        ):
+            value = _INPUT_HISTORY[_INPUT_HISTORY_INDEX][1]
+            print(f"{prompt} [undo]: {value}")
+        else:
+            del _INPUT_HISTORY[_INPUT_HISTORY_INDEX:]
+            value = input(f"{prompt} [undo]: ")
+
+        if value.strip().casefold() == "undo":
+            if _INPUT_HISTORY_INDEX == 0:
+                print("There is no earlier step to undo.")
+                continue
+            del _INPUT_HISTORY[_INPUT_HISTORY_INDEX - 1:]
+            _INPUT_HISTORY_INDEX = 0
+            raise UndoRequested
+
+        if _INPUT_HISTORY_INDEX == len(_INPUT_HISTORY):
+            _INPUT_HISTORY.append((prompt, value))
+        _INPUT_HISTORY_INDEX += 1
+        break
+
     if value.strip().casefold() == "exit":
         raise ExitRequested
     return value
@@ -141,13 +178,15 @@ def prompt_integer(prompt, minimum, maximum):
         print(f"Please enter a whole number from {minimum} to {maximum}.")
 
 
-def ask_yes_no(prompt):
+def ask_yes_no(prompt, default=None):
     while True:
         answer = get_input(prompt).strip().casefold()
         if answer in ("y", "yes"):
             return True
         if answer in ("n", "no"):
             return False
+        if not answer and default is not None:
+            return default
         print("Please answer y or n.")
 
 
@@ -261,6 +300,12 @@ def prompt_player_name(prompt, existing_names=(), default=None):
         return name
 
 
+def player_names_so_far(players):
+    if not players:
+        return "(none)"
+    return ", ".join(player["name"] for player in players)
+
+
 def collect_player_roster(player_number, name=None):
     if name is None:
         name = prompt_player_name(f"Player {player_number} name: ")
@@ -301,6 +346,7 @@ def collect_new_player_rosters():
     players = []
     for index in range(player_count):
         name = prompt_player_name(
+            f"Players so far: {player_names_so_far(players)}\n"
             f"Player {index + 1} name: ",
             (player["name"] for player in players),
         )
@@ -333,6 +379,7 @@ def modify_player_rosters(players):
         "Add another player? (y/n): "
     ):
         name = prompt_player_name(
+            f"Players so far: {player_names_so_far(modified_players)}\n"
             f"Player {len(modified_players) + 1} name: ",
             (player["name"] for player in modified_players),
         )
@@ -371,6 +418,11 @@ def get_player_rosters():
 
 
 def build_player_teams():
+    allow_alternate_layouts = not ask_yes_no(
+        "Would you like a 2-2-2 comp? (No allows other role layouts; "
+        "press Enter for yes): ",
+        default=True,
+    )
     players = get_player_rosters()
     hero_catalog = {
         entry["name"]: {
@@ -383,7 +435,13 @@ def build_player_teams():
 
     teams = {}
     for playstyle in PLAYSTYLES:
-        team = recommend_team(players, hero_catalog, hero_win_rates, playstyle)
+        team = recommend_team(
+            players,
+            hero_catalog,
+            hero_win_rates,
+            playstyle,
+            allow_alternate_layouts=allow_alternate_layouts,
+        )
         if team is None:
             print(
                 f"No valid six-player {playstyle} team could be formed "
@@ -595,12 +653,20 @@ def run_builder():
 def main():
     try:
         while True:
-            run_builder()
+            reset_input_history()
             while True:
-                restart = get_input("Would you like to restart? (y/n or exit): ").strip().casefold()
-                if restart in ("y", "yes", "n", "no"):
+                try:
+                    run_builder()
+                    while True:
+                        restart = get_input(
+                            "Would you like to restart? (y/n or exit): "
+                        ).strip().casefold()
+                        if restart in ("y", "yes", "n", "no"):
+                            break
+                        print("Please answer y or n, or type exit.")
                     break
-                print("Please answer y or n, or type exit.")
+                except UndoRequested:
+                    continue
             if restart in ("n", "no"):
                 break
     except ExitRequested:
