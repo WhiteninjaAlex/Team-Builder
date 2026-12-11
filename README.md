@@ -8,13 +8,9 @@
 - Identify counters
 - Added an alt-name dictionary
 
-# In progress:
-- filling hero data into JSON
 
 # To Do:
-- Implement team-based comp building using players and their rosters
 - Add player preferences and weights
-- Create three teams with the most synergy: poke, dive, and brawl
 - Implement strategy suggestions based on synergies and counters
 - Add how-to-use instructions
 - Try to improve user experience
@@ -29,6 +25,30 @@ Also differentiating between main-playstyle and playstyles these heroes work wit
 
 `hero_data.json` reflects Season 11; see Relationship weights for the stats scopes.
 hero_data.json needs to be updated every balance patch
+
+# Player-based builder
+
+The player builder stores a local candidate pool in `player_rosters.json` the
+first time it is used. It accepts 6-12 players with no cap on roster size; enter
+heroes one at a time and type `DONE` when finished adding a player's roster.
+Besides individual heroes, you can enter `ALL DPS`, `ALL SUPP`, or `ALL TANK` to
+include every current Duelist, Strategist, or Vanguard for that player.
+Role-name forms such as `ALL DUELISTS`, `ALL SUPPORT`, and `ALL VANGUARDS` are
+accepted too. When a saved roster exists, choose `reuse`, `modify`, or
+`replace`. You can also edit the JSON file directly or delete it to create a
+fresh roster. The file is git-ignored because it may contain player names and
+personal rosters.
+
+For each of Brawl, Dive, and Poke, the builder chooses six distinct players and
+six distinct eligible heroes. It maximizes the sum of Season 11 Grandmaster+
+hero win rates while meeting one of these Vanguard/Duelist/Strategist layouts:
+2-2-2, 1-3-2, or 3-1-2. The 2-2-2 layout is preferred when rates tie. Heroes
+without reported data (currently including Dracula) count as a neutral 50% for
+ranking and are labeled as missing in the output.
+
+The displayed average is an average of individual hero win rates, not a
+prediction of the team's win rate. Available team-up statistics are reported
+separately and do not affect the optimizer's win-rate ranking.
 
 # Relationship weights
 

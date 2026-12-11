@@ -1,10 +1,21 @@
 import json
+from pathlib import Path
 
+from player_team_optimizer import (
+    ROSTER_ROLE_GROUPS,
+    canonical_role_group,
+    recommend_team,
+)
 from relationship_scoring import (
     counter_scores_for_team,
+    relationship_weights,
     synergy_score_for_team,
     synergy_weight,
 )
+
+PLAYER_ROSTER_FILE = Path(__file__).with_name("player_rosters.json")
+PLAYSTYLES = ("Brawl", "Dive", "Poke")
+MAX_PLAYERS = 12
 
 
 def normalize_name(name):
@@ -76,6 +87,304 @@ def lookup_hero(prompt):
                 print("Please enter the name again.")
                 break
             print("Please answer y or n.")
+
+
+def lookup_player_roster_entry(prompt):
+    while True:
+        entry_name = get_input(prompt).strip()
+        if entry_name.casefold() == "done":
+            return None
+
+        role_group = canonical_role_group(entry_name)
+        if role_group is not None:
+            role = ROSTER_ROLE_GROUPS[role_group]
+            while True:
+                confirmation = get_input(
+                    f"Did you mean all {role} heroes ({role_group})? (y/n): "
+                ).strip().casefold()
+                if confirmation in ("y", "yes"):
+                    return role_group
+                if confirmation in ("n", "no"):
+                    print("Please enter the hero or role group again.")
+                    break
+                print("Please answer y or n.")
+            continue
+
+        hero = heroes_by_name.get(normalize_name(entry_name))
+        if hero is None:
+            print("Hero or role group not found. Please try again.")
+            continue
+
+        while True:
+            confirmation = get_input(
+                f"Did you mean {hero.name}? (y/n): "
+            ).strip().casefold()
+            if confirmation in ("y", "yes"):
+                return hero.name
+            if confirmation in ("n", "no"):
+                print("Please enter the hero or role group again.")
+                break
+            print("Please answer y or n.")
+
+
+def prompt_integer(prompt, minimum, maximum):
+    while True:
+        value = get_input(prompt).strip()
+        try:
+            number = int(value)
+        except ValueError:
+            print(f"Please enter a whole number from {minimum} to {maximum}.")
+            continue
+        if minimum <= number <= maximum:
+            return number
+        print(f"Please enter a whole number from {minimum} to {maximum}.")
+
+
+def ask_yes_no(prompt):
+    while True:
+        answer = get_input(prompt).strip().casefold()
+        if answer in ("y", "yes"):
+            return True
+        if answer in ("n", "no"):
+            return False
+        print("Please answer y or n.")
+
+
+def validate_player_rosters(players):
+    if not isinstance(players, list) or not 6 <= len(players) <= MAX_PLAYERS:
+        raise ValueError(f"The roster file must contain 6 to {MAX_PLAYERS} players.")
+
+    validated_players = []
+    seen_player_names = set()
+    for index, player in enumerate(players, start=1):
+        if not isinstance(player, dict):
+            raise ValueError(f"Player {index} must be an object with name and heroes.")
+
+        name = player.get("name")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(f"Player {index} must have a non-empty name.")
+        name = " ".join(name.split())
+        name_key = normalize_name(name)
+        if name_key in seen_player_names:
+            raise ValueError(f"Player name appears more than once: {name}")
+        seen_player_names.add(name_key)
+
+        hero_names = player.get("heroes")
+        if not isinstance(hero_names, list):
+            raise ValueError(f"{name} must have a list of roster entries.")
+
+        canonical_heroes = []
+        seen_heroes = set()
+        for hero_name in hero_names:
+            if not isinstance(hero_name, str):
+                raise ValueError(f"Every roster entry for {name} must be a string.")
+            role_group = canonical_role_group(hero_name)
+            if role_group is not None:
+                canonical_entry = role_group
+            else:
+                hero = heroes_by_name.get(normalize_name(hero_name))
+                if hero is None:
+                    raise ValueError(
+                        f"Unknown hero or role group in {name}'s roster: {hero_name}"
+                    )
+                canonical_entry = hero.name
+            if canonical_entry in seen_heroes:
+                raise ValueError(
+                    f"{name} has the roster entry {canonical_entry} more than once."
+                )
+            seen_heroes.add(canonical_entry)
+            canonical_heroes.append(canonical_entry)
+
+        validated_players.append({"name": name, "heroes": canonical_heroes})
+
+    return validated_players
+
+
+def load_player_rosters():
+    try:
+        with PLAYER_ROSTER_FILE.open(encoding="utf-8") as roster_file:
+            data = json.load(roster_file)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"{PLAYER_ROSTER_FILE.name} contains invalid JSON.") from error
+
+    if not isinstance(data, dict) or "players" not in data:
+        raise ValueError(f"{PLAYER_ROSTER_FILE.name} must contain a 'players' list.")
+    return validate_player_rosters(data["players"])
+
+
+def save_player_rosters(players):
+    validated_players = validate_player_rosters(players)
+    with PLAYER_ROSTER_FILE.open("w", encoding="utf-8") as roster_file:
+        json.dump({"players": validated_players}, roster_file, indent=2)
+        roster_file.write("\n")
+
+
+def prompt_player_name(prompt, existing_names=(), default=None):
+    existing_name_keys = {normalize_name(name) for name in existing_names}
+    while True:
+        name = get_input(prompt).strip()
+        if not name and default is not None:
+            return default
+        name = " ".join(name.split())
+        if not name:
+            print("Player name cannot be empty.")
+            continue
+        if normalize_name(name) in existing_name_keys:
+            print("That player name is already in the roster.")
+            continue
+        return name
+
+
+def collect_player_roster(player_number, name=None):
+    if name is None:
+        name = prompt_player_name(f"Player {player_number} name: ")
+
+    roster_entries = []
+    seen_entries = set()
+    while True:
+        entry = lookup_player_roster_entry(
+            f"Enter a hero or role group for {name} "
+            "(ALL DPS, ALL SUPP, ALL TANK; DONE when finished): "
+        )
+        if entry is None:
+            break
+        if entry in seen_entries:
+            print("That hero or role group is already in this roster.")
+            continue
+        seen_entries.add(entry)
+        roster_entries.append(entry)
+    return {"name": name, "heroes": roster_entries}
+
+
+def collect_new_player_rosters():
+    player_count = prompt_integer(
+        f"How many players are in the candidate pool? (6-{MAX_PLAYERS}): ",
+        6,
+        MAX_PLAYERS,
+    )
+    players = []
+    for index in range(player_count):
+        name = prompt_player_name(
+            f"Player {index + 1} name: ",
+            (player["name"] for player in players),
+        )
+        players.append(collect_player_roster(index + 1, name))
+    return validate_player_rosters(players)
+
+
+def modify_player_rosters(players):
+    modified_players = [
+        {"name": player["name"], "heroes": list(player["heroes"])}
+        for player in players
+    ]
+    for index, player in enumerate(modified_players):
+        if not ask_yes_no(f"Modify {player['name']}? (y/n): "):
+            continue
+
+        existing_names = [
+            other["name"]
+            for other_index, other in enumerate(modified_players)
+            if other_index != index
+        ]
+        new_name = prompt_player_name(
+            f"Player name [{player['name']}] (Enter to keep): ",
+            existing_names,
+            default=player["name"],
+        )
+        modified_players[index] = collect_player_roster(index + 1, new_name)
+
+    while len(modified_players) < MAX_PLAYERS and ask_yes_no(
+        "Add another player? (y/n): "
+    ):
+        name = prompt_player_name(
+            f"Player {len(modified_players) + 1} name: ",
+            (player["name"] for player in modified_players),
+        )
+        modified_players.append(
+            collect_player_roster(len(modified_players) + 1, name)
+        )
+
+    return validate_player_rosters(modified_players)
+
+
+def get_player_rosters():
+    if not PLAYER_ROSTER_FILE.exists():
+        print(f"No saved roster found; creating {PLAYER_ROSTER_FILE.name}.")
+        players = collect_new_player_rosters()
+        save_player_rosters(players)
+        return players
+
+    while True:
+        choice = get_input(
+            f"Saved roster found. Choose reuse, modify, or replace "
+            f"{PLAYER_ROSTER_FILE.name}: "
+        ).strip().casefold()
+        if choice in ("reuse", "modify", "replace"):
+            break
+        print("Please enter reuse, modify, or replace.")
+
+    if choice == "reuse":
+        return load_player_rosters()
+    if choice == "modify":
+        players = modify_player_rosters(load_player_rosters())
+    else:
+        players = collect_new_player_rosters()
+
+    save_player_rosters(players)
+    return players
+
+
+def build_player_teams():
+    players = get_player_rosters()
+    hero_catalog = {
+        entry["name"]: {
+            "role": entry["role"],
+            "playstyles": entry["playstyles"],
+        }
+        for entry in hero_data
+    }
+    hero_win_rates = relationship_weights.get("hero_win_rates", {})
+
+    for playstyle in PLAYSTYLES:
+        team = recommend_team(players, hero_catalog, hero_win_rates, playstyle)
+        if team is None:
+            print(
+                f"No valid six-player {playstyle} team could be formed "
+                "from these rosters."
+            )
+            continue
+
+        known_rates = sum(pick["win_rate"] is not None for pick in team["picks"])
+        print(
+            f"\n{playstyle} team (Vanguard/Duelist/Strategist "
+            f"{team['layout'][0]}-{team['layout'][1]}-{team['layout'][2]}):"
+        )
+        print(
+            f"Average hero win rate used for ranking: "
+            f"{team['average_ranking_rate']:.2f}% "
+            f"({known_rates}/6 heroes have Season 11 GM+ data)."
+        )
+        print("This is an average of individual hero rates, not a predicted team win rate.")
+        for pick in team["picks"]:
+            if pick["win_rate"] is None:
+                rate_text = "no Season 11 GM+ rate; neutral 50.0% used for ranking"
+            else:
+                rate_text = (
+                    f"{pick['win_rate']:.2f}% over {pick['matches']:,} matches"
+                )
+            print(
+                f"- {pick['player']}: {pick['hero']} "
+                f"({pick['role']}; {rate_text})"
+            )
+
+        synergy_score, weighted_pairs = synergy_score_for_team(
+            [pick["hero"] for pick in team["picks"]]
+        )
+        if weighted_pairs:
+            print(
+                f"Available team-up data (separate from ranking): "
+                f"{synergy_score:+.1f} weighted pp across {weighted_pairs} pair(s)."
+            )
 
 
 def has_synergy_with(hero, other):
@@ -197,12 +506,8 @@ def run_builder():
                 print("No team-up win-rate data available for these pairs.")
 
     else:
-        print("The player-based team builder is a work in progress.")
-        print("You have chosen to build a team-based comp.")
-        player_roster = {}
-        for i in range(6):
-            hero = lookup_hero(f"Please enter each hero for player {i + 1}:\n")
-            player_roster[i] = hero.name
+        print("You have chosen to build a player-based comp.")
+        build_player_teams()
 
 
 def main():

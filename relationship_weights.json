@@ -10773,5 +10773,247 @@
       "win_rate": 43.7,
       "matches": 1500
     }
-  ]
+  ],
+  "hero_win_rate_source": {
+    "url": "https://rivalsmeta.com/characters?rank=6%2B&season=22",
+    "season": "Season 11",
+    "rank": "Grandmaster+",
+    "game_mode": "Competitive",
+    "collected_on_utc": "2026-12-11",
+    "data_note": "Hero win rates exclude mirror matches. Heroes with zero matches have no rate and are treated as neutral by the player optimizer."
+  },
+  "hero_win_rates": {
+    "Peni Parker": {
+      "win_rate": 66.85,
+      "matches": 10207
+    },
+    "Mantis": {
+      "win_rate": 59.5,
+      "matches": 22485
+    },
+    "Devil Dinosaur": {
+      "win_rate": 57.98,
+      "matches": 21011
+    },
+    "Rocket Raccoon": {
+      "win_rate": 56.83,
+      "matches": 52893
+    },
+    "Magik": {
+      "win_rate": 56.65,
+      "matches": 34863
+    },
+    "Storm": {
+      "win_rate": 55.8,
+      "matches": 10320
+    },
+    "Daredevil": {
+      "win_rate": 55.1,
+      "matches": 28478
+    },
+    "Ultron": {
+      "win_rate": 54.95,
+      "matches": 14725
+    },
+    "Gorr The God Butcher": {
+      "win_rate": 54.45,
+      "matches": 23186
+    },
+    "Bruce Banner": {
+      "win_rate": 54.26,
+      "matches": 57122
+    },
+    "Loki": {
+      "win_rate": 54.16,
+      "matches": 23688
+    },
+    "Groot": {
+      "win_rate": 53.9,
+      "matches": 23526
+    },
+    "Psylocke": {
+      "win_rate": 53.67,
+      "matches": 36239
+    },
+    "Captain America": {
+      "win_rate": 53.03,
+      "matches": 14594
+    },
+    "Human Torch": {
+      "win_rate": 52.6,
+      "matches": 11616
+    },
+    "Thor": {
+      "win_rate": 52.58,
+      "matches": 38008
+    },
+    "Adam Warlock": {
+      "win_rate": 52.43,
+      "matches": 13134
+    },
+    "Doctor Strange": {
+      "win_rate": 52.34,
+      "matches": 114326
+    },
+    "Angela": {
+      "win_rate": 52.31,
+      "matches": 23442
+    },
+    "Rogue": {
+      "win_rate": 52.25,
+      "matches": 44502
+    },
+    "Venom": {
+      "win_rate": 52.05,
+      "matches": 40142
+    },
+    "Hela": {
+      "win_rate": 51.92,
+      "matches": 51650
+    },
+    "Spider-Man": {
+      "win_rate": 51.5,
+      "matches": 49142
+    },
+    "Star-Lord": {
+      "win_rate": 51.46,
+      "matches": 18601
+    },
+    "Mister Fantastic": {
+      "win_rate": 51.14,
+      "matches": 16226
+    },
+    "Iron Fist": {
+      "win_rate": 50.89,
+      "matches": 30482
+    },
+    "Invisible Woman": {
+      "win_rate": 50.79,
+      "matches": 131784
+    },
+    "Nightcrawler": {
+      "win_rate": 50.37,
+      "matches": 69335
+    },
+    "Jubilee": {
+      "win_rate": 49.87,
+      "matches": 58693
+    },
+    "Black Cat": {
+      "win_rate": 49.84,
+      "matches": 9939
+    },
+    "Jeff The Land Shark": {
+      "win_rate": 49.8,
+      "matches": 31921
+    },
+    "Gambit": {
+      "win_rate": 49.54,
+      "matches": 69275
+    },
+    "The Hood": {
+      "win_rate": 49.11,
+      "matches": 49597
+    },
+    "Iron Man": {
+      "win_rate": 48.84,
+      "matches": 8335
+    },
+    "Dpspool": {
+      "win_rate": 48.44,
+      "matches": 13063
+    },
+    "Hawkeye": {
+      "win_rate": 48.15,
+      "matches": 8666
+    },
+    "Scarlet Witch": {
+      "win_rate": 47.97,
+      "matches": 27720
+    },
+    "Phoenix": {
+      "win_rate": 47.91,
+      "matches": 26821
+    },
+    "Emma Frost": {
+      "win_rate": 47.7,
+      "matches": 69986
+    },
+    "Elsa Bloodstone": {
+      "win_rate": 47.62,
+      "matches": 28208
+    },
+    "Magneto": {
+      "win_rate": 47.56,
+      "matches": 89500
+    },
+    "Blade": {
+      "win_rate": 47.27,
+      "matches": 10861
+    },
+    "Black Widow": {
+      "win_rate": 46.77,
+      "matches": 15863
+    },
+    "Black Panther": {
+      "win_rate": 46.66,
+      "matches": 13382
+    },
+    "Tankpool": {
+      "win_rate": 46.62,
+      "matches": 14583
+    },
+    "Stratpool": {
+      "win_rate": 46.26,
+      "matches": 36120
+    },
+    "Moon Knight": {
+      "win_rate": 46.19,
+      "matches": 12175
+    },
+    "Wolverine": {
+      "win_rate": 46.02,
+      "matches": 15805
+    },
+    "Luna Snow": {
+      "win_rate": 45.46,
+      "matches": 67205
+    },
+    "White Fox": {
+      "win_rate": 45.32,
+      "matches": 36902
+    },
+    "Winter Soldier": {
+      "win_rate": 45.2,
+      "matches": 78268
+    },
+    "Cyclops": {
+      "win_rate": 45.14,
+      "matches": 43622
+    },
+    "The Thing": {
+      "win_rate": 44.83,
+      "matches": 28362
+    },
+    "The Punisher": {
+      "win_rate": 44.78,
+      "matches": 23065
+    },
+    "Namor": {
+      "win_rate": 44.05,
+      "matches": 37553
+    },
+    "Cloak and Dagger": {
+      "win_rate": 42.69,
+      "matches": 67738
+    },
+    "Squirrel Girl": {
+      "win_rate": 36.86,
+      "matches": 5045
+    },
+    "Dracula": {
+      "win_rate": null,
+      "matches": 0
+    }
+  }
 }
