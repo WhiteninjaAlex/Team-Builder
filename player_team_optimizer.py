@@ -6,6 +6,7 @@ TEAM_SIZE = 6
 ROLE_LAYOUTS = ((2, 2, 2), (1, 3, 2), (3, 1, 2))
 ROLE_NAMES = ("Vanguard", "Duelist", "Strategist")
 MISSING_HERO_WIN_RATE = 50.0
+CONFIDENCE_SPREAD_PP = 9.0
 ROSTER_ROLE_GROUPS = {
     "ALL DPS": "Duelist",
     "ALL SUPP": "Strategist",
@@ -95,33 +96,70 @@ def _best_team_for_layout(players, hero_catalog, hero_win_rates, playstyle, layo
     hero_names = set()
 
     for player in players:
-        options = []
+        explicit_confidences = {}
+        role_group_confidences = {}
         eligible_hero_names = set()
-        for roster_entry in player["heroes"]:
-            group_role = ROSTER_ROLE_GROUPS.get(roster_entry)
+        for entry in player["heroes"]:
+            if isinstance(entry, str):
+                roster_name = entry
+                confidence = None
+            else:
+                roster_name = entry["hero"]
+                confidence = entry.get("confidence")
+
+            group_role = ROSTER_ROLE_GROUPS.get(roster_name)
             if group_role is None:
-                eligible_hero_names.add(roster_entry)
+                eligible_hero_names.add(roster_name)
+                if confidence is not None:
+                    explicit_confidences[roster_name] = confidence
             else:
                 eligible_hero_names.update(
                     hero_name
                     for hero_name, hero in hero_catalog.items()
                     if hero["role"] == group_role
                 )
+                if confidence is not None:
+                    role_group_confidences[group_role] = confidence
 
+        options = []
         for hero_name in sorted(eligible_hero_names):
             hero = hero_catalog[hero_name]
             if playstyle not in hero["playstyles"]:
                 continue
 
+            if hero_name in explicit_confidences:
+                confidence = explicit_confidences[hero_name]
+                confidence_source = "individual"
+            else:
+                confidence = role_group_confidences.get(hero["role"])
+                confidence_source = next(
+                    (
+                        group
+                        for group, group_role in ROSTER_ROLE_GROUPS.items()
+                        if group_role == hero["role"]
+                        and group_role in role_group_confidences
+                    ),
+                    None,
+                )
+            confidence_adjustment = (
+                ((confidence - 5.5) / 9) * CONFIDENCE_SPREAD_PP
+                if confidence is not None
+                else 0.0
+            )
             stats = hero_win_rates.get(hero_name, {})
             win_rate = stats.get("win_rate")
             has_stats = win_rate is not None and stats.get("matches", 0) > 0
-            ranking_rate = win_rate if has_stats else MISSING_HERO_WIN_RATE
+            base_rate = win_rate if has_stats else MISSING_HERO_WIN_RATE
+            ranking_rate = base_rate + confidence_adjustment
             option = {
                 "hero": hero_name,
                 "role": hero["role"],
                 "win_rate": win_rate if has_stats else None,
                 "matches": stats.get("matches", 0),
+                "confidence": confidence,
+                "confidence_source": confidence_source,
+                "confidence_adjustment_pp": confidence_adjustment,
+                "base_rate": base_rate,
                 "ranking_rate": ranking_rate,
                 "ranking_score": round(ranking_rate * 100),
             }

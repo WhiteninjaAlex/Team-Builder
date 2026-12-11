@@ -145,12 +145,33 @@ class PlayerTeamOptimizerTests(unittest.TestCase):
             for name, role in roles.items()
         }
         players = [
-            {"name": "DPS flex", "heroes": ["ALL DPS"]},
-            {"name": "Duelist main", "heroes": ["D2"]},
-            {"name": "Tank 1", "heroes": ["ALL TANK"]},
-            {"name": "Tank 2", "heroes": ["ALL TANK"]},
-            {"name": "Support 1", "heroes": ["ALL SUPP"]},
-            {"name": "Support 2", "heroes": ["ALL SUPP"]},
+            {
+                "name": "DPS flex",
+                "heroes": [
+                    {"hero": "ALL DPS", "confidence": 10},
+                    {"hero": "D3", "confidence": 1},
+                ],
+            },
+            {
+                "name": "Duelist main",
+                "heroes": [{"hero": "D2", "confidence": 1}],
+            },
+            {
+                "name": "Tank 1",
+                "heroes": [{"hero": "ALL TANK", "confidence": 6}],
+            },
+            {
+                "name": "Tank 2",
+                "heroes": [{"hero": "ALL TANK", "confidence": 6}],
+            },
+            {
+                "name": "Support 1",
+                "heroes": [{"hero": "ALL SUPP", "confidence": 6}],
+            },
+            {
+                "name": "Support 2",
+                "heroes": [{"hero": "ALL SUPP", "confidence": 6}],
+            },
         ]
         rates = {
             "V1": {"win_rate": 60.0, "matches": 100},
@@ -171,12 +192,73 @@ class PlayerTeamOptimizerTests(unittest.TestCase):
             next(pick["hero"] for pick in team["picks"] if pick["player"] == "DPS flex"),
             "D3",
         )
+        dps_flex_pick = next(
+            pick for pick in team["picks"] if pick["player"] == "DPS flex"
+        )
+        self.assertEqual(dps_flex_pick["confidence"], 1)
+        self.assertEqual(dps_flex_pick["confidence_source"], "individual")
+        self.assertEqual(dps_flex_pick["confidence_adjustment_pp"], -4.5)
+        inherited_pick = next(
+            pick
+            for pick in team["picks"]
+            if pick["role"] == "Vanguard"
+            and pick["confidence_source"] == "ALL TANK"
+        )
+        self.assertEqual(inherited_pick["confidence"], 6)
+        self.assertEqual(inherited_pick["confidence_adjustment_pp"], 0.5)
         self.assertEqual(
             canonical_role_group(" all duelists "),
             "ALL DPS",
         )
         self.assertEqual(canonical_role_group("all supports"), "ALL SUPP")
         self.assertEqual(canonical_role_group("all vanguards"), "ALL TANK")
+
+    def test_confidence_can_outweigh_a_small_hero_win_rate_difference(self):
+        roles = {
+            "V1": "Vanguard",
+            "V2": "Vanguard",
+            "V3": "Vanguard",
+            "D1": "Duelist",
+            "D2": "Duelist",
+            "S1": "Strategist",
+            "S2": "Strategist",
+        }
+        catalog = {
+            name: {"role": role, "playstyles": ["Brawl"]}
+            for name, role in roles.items()
+        }
+        players = [
+            {
+                "name": "Flexible",
+                "heroes": [
+                    {"hero": "V1", "confidence": 1},
+                    {"hero": "V2", "confidence": 10},
+                ],
+            },
+            {"name": "Vanguard", "heroes": ["V3"]},
+            {"name": "Duelist 1", "heroes": ["D1"]},
+            {"name": "Duelist 2", "heroes": ["D2"]},
+            {"name": "Strategist 1", "heroes": ["S1"]},
+            {"name": "Strategist 2", "heroes": ["S2"]},
+        ]
+        rates = {
+            "V1": {"win_rate": 55.0, "matches": 100},
+            "V2": {"win_rate": 50.0, "matches": 100},
+            "V3": {"win_rate": 50.0, "matches": 100},
+            "D1": {"win_rate": 50.0, "matches": 100},
+            "D2": {"win_rate": 50.0, "matches": 100},
+            "S1": {"win_rate": 50.0, "matches": 100},
+            "S2": {"win_rate": 50.0, "matches": 100},
+        }
+
+        team = recommend_team(players, catalog, rates, "Brawl")
+
+        self.assertIsNotNone(team)
+        flexible_pick = next(
+            pick for pick in team["picks"] if pick["player"] == "Flexible"
+        )
+        self.assertEqual(flexible_pick["hero"], "V2")
+        self.assertEqual(flexible_pick["ranking_rate"], 54.5)
 
 
 if __name__ == "__main__":

@@ -20,14 +20,17 @@ class PlayerRosterInputTests(unittest.TestCase):
         answers = [
             answer
             for hero_name in hero_names
-            for answer in (hero_name, "yes")
+            for answer in (hero_name, "yes", "7")
         ]
         answers.append("DONE")
 
         with patch("builtins.input", side_effect=answers):
             roster = TEAM_BUILDER.collect_player_roster(1, "Flex")
 
-        self.assertEqual(roster["heroes"], hero_names)
+        self.assertEqual(
+            roster["heroes"],
+            [{"hero": hero_name, "confidence": 7} for hero_name in hero_names],
+        )
         players = [
             {"name": "Flex", "heroes": roster["heroes"]},
             *(
@@ -45,6 +48,25 @@ class PlayerRosterInputTests(unittest.TestCase):
             roster = TEAM_BUILDER.collect_player_roster(1, "Flex")
 
         self.assertEqual(roster, {"name": "Flex", "heroes": []})
+
+    def test_confidence_is_validated_and_legacy_entries_remain_neutral(self):
+        hero_name = TEAM_BUILDER.hero_data[0]["name"]
+        players = [
+            {"name": "Flex", "heroes": [hero_name]},
+            *(
+                {"name": f"Player {index}", "heroes": []}
+                for index in range(2, 7)
+            ),
+        ]
+        validated = TEAM_BUILDER.validate_player_rosters(players)
+        self.assertEqual(
+            validated[0]["heroes"],
+            [{"hero": hero_name, "confidence": None}],
+        )
+
+        players[0]["heroes"] = [{"hero": hero_name, "confidence": 11}]
+        with self.assertRaisesRegex(ValueError, "from 1 to 10"):
+            TEAM_BUILDER.validate_player_rosters(players)
 
 
 if __name__ == "__main__":

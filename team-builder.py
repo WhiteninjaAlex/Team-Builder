@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from player_team_optimizer import (
+    CONFIDENCE_SPREAD_PP,
     ROSTER_ROLE_GROUPS,
     canonical_role_group,
     recommend_team,
@@ -169,15 +170,37 @@ def validate_player_rosters(players):
             raise ValueError(f"Player name appears more than once: {name}")
         seen_player_names.add(name_key)
 
-        hero_names = player.get("heroes")
-        if not isinstance(hero_names, list):
+        hero_entries = player.get("heroes")
+        if not isinstance(hero_entries, list):
             raise ValueError(f"{name} must have a list of roster entries.")
 
         canonical_heroes = []
         seen_heroes = set()
-        for hero_name in hero_names:
+        for entry in hero_entries:
+            if isinstance(entry, str):
+                hero_name = entry
+                confidence = None
+            elif isinstance(entry, dict):
+                hero_name = entry.get("hero")
+                confidence = entry.get("confidence")
+                if (
+                    confidence is not None
+                    and (
+                        type(confidence) is not int
+                        or not 1 <= confidence <= 10
+                    )
+                ):
+                    raise ValueError(
+                        f"Confidence for {name}'s {hero_name} must be an integer "
+                        "from 1 to 10."
+                    )
+            else:
+                raise ValueError(
+                    f"Every roster entry for {name} must be a hero or hero object."
+                )
             if not isinstance(hero_name, str):
-                raise ValueError(f"Every roster entry for {name} must be a string.")
+                raise ValueError(f"Every roster entry for {name} needs a hero name.")
+
             role_group = canonical_role_group(hero_name)
             if role_group is not None:
                 canonical_entry = role_group
@@ -193,7 +216,9 @@ def validate_player_rosters(players):
                     f"{name} has the roster entry {canonical_entry} more than once."
                 )
             seen_heroes.add(canonical_entry)
-            canonical_heroes.append(canonical_entry)
+            canonical_heroes.append(
+                {"hero": canonical_entry, "confidence": confidence}
+            )
 
         validated_players.append({"name": name, "heroes": canonical_heroes})
 
@@ -239,6 +264,11 @@ def collect_player_roster(player_number, name=None):
     if name is None:
         name = prompt_player_name(f"Player {player_number} name: ")
 
+    print(
+        "Rate each entry from 1 (low confidence) to 10 (high confidence). "
+        "A role-group rating applies to all heroes in that group; an individual "
+        "hero entry can override its group rating."
+    )
     roster_entries = []
     seen_entries = set()
     while True:
@@ -251,8 +281,13 @@ def collect_player_roster(player_number, name=None):
         if entry in seen_entries:
             print("That hero or role group is already in this roster.")
             continue
+        confidence = prompt_integer(
+            f"Confidence for {entry} (1-10): ",
+            1,
+            10,
+        )
         seen_entries.add(entry)
-        roster_entries.append(entry)
+        roster_entries.append({"hero": entry, "confidence": confidence})
     return {"name": name, "heroes": roster_entries}
 
 
@@ -355,26 +390,45 @@ def build_player_teams():
             continue
 
         known_rates = sum(pick["win_rate"] is not None for pick in team["picks"])
+        rated_picks = sum(pick["confidence"] is not None for pick in team["picks"])
         print(
             f"\n{playstyle} team (Vanguard/Duelist/Strategist "
             f"{team['layout'][0]}-{team['layout'][1]}-{team['layout'][2]}):"
         )
         print(
-            f"Average hero win rate used for ranking: "
+            f"Average adjusted selection score: "
             f"{team['average_ranking_rate']:.2f}% "
-            f"({known_rates}/6 heroes have Season 11 GM+ data)."
+            f"({known_rates}/6 hero rates available; {rated_picks}/6 rated)."
         )
-        print("This is an average of individual hero rates, not a predicted team win rate.")
+        print(
+            f"Confidence adds {CONFIDENCE_SPREAD_PP:.0f} pp across the scale "
+            f"({-CONFIDENCE_SPREAD_PP / 2:+.1f} pp at 1/10 to "
+            f"{CONFIDENCE_SPREAD_PP / 2:+.1f} pp at 10/10). "
+            "This score is not a predicted team win rate."
+        )
         for pick in team["picks"]:
             if pick["win_rate"] is None:
-                rate_text = "no Season 11 GM+ rate; neutral 50.0% used for ranking"
+                rate_text = "no Season 11 GM+ rate; neutral base 50.0%"
             else:
                 rate_text = (
                     f"{pick['win_rate']:.2f}% over {pick['matches']:,} matches"
                 )
+            if pick["confidence"] is None:
+                confidence_text = "confidence unrated (no adjustment)"
+            else:
+                source_text = (
+                    f", from {pick['confidence_source']}"
+                    if pick["confidence_source"] != "individual"
+                    else ""
+                )
+                confidence_text = (
+                    f"confidence {pick['confidence']}/10 "
+                    f"({pick['confidence_adjustment_pp']:+.1f} pp{source_text})"
+                )
             print(
                 f"- {pick['player']}: {pick['hero']} "
-                f"({pick['role']}; {rate_text})"
+                f"({pick['role']}; {rate_text}; {confidence_text}; "
+                f"selection score {pick['ranking_rate']:.2f}%)"
             )
 
         synergy_score, weighted_pairs = synergy_score_for_team(

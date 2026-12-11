@@ -10,7 +10,6 @@
 
 
 # To Do:
-- Add player preferences and weights
 - Implement strategy suggestions based on synergies and counters
 - Add how-to-use instructions
 - Try to improve user experience
@@ -34,21 +33,26 @@ heroes one at a time and type `DONE` when finished adding a player's roster.
 Besides individual heroes, you can enter `ALL DPS`, `ALL SUPP`, or `ALL TANK` to
 include every current Duelist, Strategist, or Vanguard for that player.
 Role-name forms such as `ALL DUELISTS`, `ALL SUPPORT`, and `ALL VANGUARDS` are
-accepted too. When a saved roster exists, choose `reuse`, `modify`, or
-`replace`. You can also edit the JSON file directly or delete it to create a
-fresh roster. The file is git-ignored because it may contain player names and
-personal rosters.
+accepted too. Each roster entry gets a confidence rating from 1 to 10. A role
+group's rating applies to its heroes unless an individual hero entry overrides
+it. Confidence adjusts a hero's ranking score by 1 percentage point per scale
+step: 1/10 is -4.5 pp and 10/10 is +4.5 pp relative to the published hero rate.
+Older saved entries without a rating have no confidence adjustment. When a
+saved roster exists, choose `reuse`, `modify`, or `replace`. You can also edit
+the JSON file directly or delete it to create a fresh roster. The file is
+git-ignored because it may contain player names and personal rosters.
 
 For each of Brawl, Dive, and Poke, the builder chooses six distinct players and
-six distinct eligible heroes. It maximizes the sum of Season 11 Grandmaster+
-hero win rates while meeting one of these Vanguard/Duelist/Strategist layouts:
-2-2-2, 1-3-2, or 3-1-2. The 2-2-2 layout is preferred when rates tie. Heroes
-without reported data (currently including Dracula) count as a neutral 50% for
-ranking and are labeled as missing in the output.
+six distinct eligible heroes. It maximizes the sum of confidence-adjusted
+Season 11 Grandmaster+ hero win rates while meeting one of these
+Vanguard/Duelist/Strategist layouts:
+2-2-2, 1-3-2, or 3-1-2. The 2-2-2 layout is preferred when scores tie. Heroes
+without reported data (currently including Dracula) use a neutral 50% base
+before the confidence adjustment and are labeled as missing in the output.
 
-The displayed average is an average of individual hero win rates, not a
-prediction of the team's win rate. Available team-up statistics are reported
-separately and do not affect the optimizer's win-rate ranking.
+The displayed average is an average of adjusted individual selection scores,
+not a prediction of the team's win rate. Available team-up statistics are
+reported separately and do not affect the optimizer's ranking.
 
 # Relationship weights
 
